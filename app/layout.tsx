@@ -28,11 +28,15 @@ const newsreader = Newsreader({
   display: 'swap',
 })
 
+// Annotation face: small labels only, never the largest thing on screen. Not
+// preloaded, so on a slow phone it does not compete with the stylesheet and
+// the two reading faces for the first paint. It still loads and swaps in.
 const plexMono = IBM_Plex_Mono({
   variable: '--font-plex-mono',
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   display: 'swap',
+  preload: false,
 })
 
 export const metadata: Metadata = {

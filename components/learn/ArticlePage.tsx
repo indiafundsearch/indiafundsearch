@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import { RelatedReading } from '@/components/eeat/RelatedReading'
+import { extraLinks } from '@/lib/content/crossLinks'
 import { GuideToc, type TocSection } from '@/components/nri/GuideToc'
 import type { Article } from '@/lib/content/types'
 import { guideBySlug, guideReadingTime } from '@/lib/content/guides'
@@ -121,6 +123,8 @@ export function ArticlePage({ article }: { article: Article }) {
           Run the Fit Finder →
         </Link>
       </div>
+
+      <RelatedReading links={extraLinks(path)} heading="Related questions" />
 
       <DisclosureLine />
     </article>

@@ -4,6 +4,7 @@ import { AnswerPage } from '@/components/learn/AnswerPage'
 import { ukTaxBySlug } from '@/lib/content/ukTax'
 import { pageMeta } from '@/lib/seo'
 import { HmrcFundTable } from '@/components/learn/HmrcFundTable'
+import { UkReviewCta } from '@/components/learn/UkReviewCta'
 
 const SLUG = 'hmrc-reporting-funds-list'
 const answer = ukTaxBySlug(SLUG)
@@ -31,6 +32,7 @@ export default function Page() {
       marketNote="If you are UK-resident and hold Indian funds"
     >
       <HmrcFundTable />
+      <UkReviewCta />
     </AnswerPage>
   )
 }

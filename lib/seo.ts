@@ -266,6 +266,9 @@ export function breadcrumbJsonLd(trail: { name: string; path: string }[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
+    // Search Console labels a list without a name "Unnamed item". Every crumb
+    // already had a name; this names the list itself after the current page.
+    name: trail[trail.length - 1]?.name,
     itemListElement: trail.map((t, i) => ({
       '@type': 'ListItem',
       position: i + 1,

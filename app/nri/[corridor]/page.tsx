@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { CORRIDORS, corridorBySlug } from '@/lib/content/corridors'
 import { INDIA_COMMON } from '@/lib/content/corridorsShared'
+import { extraLinks } from '@/lib/content/crossLinks'
 import type { Corridor, CorridorTable } from '@/lib/content/types'
 import { DISCLOSURE, SHEETS, whatsappHref } from '@/lib/constants'
 import { pageMeta, articleJsonLd, breadcrumbJsonLd } from '@/lib/seo'
@@ -327,7 +328,10 @@ export default async function CorridorPage({ params }: PageProps) {
         </TrackedContactLink>
       </div>
 
-      {c.related && <RelatedReading links={c.related} heading="Go deeper" />}
+      <RelatedReading
+        links={[...(c.related ?? []), ...extraLinks(`/nri/${c.slug}`, c.related ?? [])]}
+        heading="Go deeper"
+      />
 
       {/* Folded by default: the list runs to twenty-odd links. Still in the DOM. */}
       <div className="max-w-[720px] mt-10">

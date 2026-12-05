@@ -7,6 +7,7 @@ import { JsonLd } from '@/components/shared/JsonLd'
 import { AuthorByline } from '@/components/eeat/AuthorByline'
 import { Sources } from '@/components/eeat/Sources'
 import { RelatedReading } from '@/components/eeat/RelatedReading'
+import { clusterSiblings, extraLinks } from '@/lib/content/crossLinks'
 import { Disclosure } from '@/components/shared/Disclosure'
 import { autoLink } from '@/lib/content/autoLink'
 import { DisclosureLine } from '@/components/shared/DisclosureLine'
@@ -53,6 +54,9 @@ export function AnswerPage({
     body: linked.slice(offsets[i], offsets[i] + s.body.length),
     points: s.points ? linked.slice(offsets[i] + s.body.length, offsets[i + 1]) : undefined,
   }))
+
+  const related = [...answer.related, ...extraLinks(path, answer.related)]
+  const siblings = clusterSiblings(basePath, answer.slug, related)
 
   const toc: TocSection[] = [
     ...sections.map((s) => ({ id: slugify(s.h), label: s.h.replace(/<[^>]+>/g, '') })),
@@ -151,7 +155,8 @@ export function AnswerPage({
 
       <Sources sources={answer.sources} />
 
-      <RelatedReading links={answer.related} heading="Next questions" />
+      <RelatedReading links={related} heading="Next questions" />
+      <RelatedReading links={siblings} heading="More in this section" />
 
       {/* One CTA */}
       <div className="mt-14 plot-card px-8 py-8 flex items-center justify-between gap-6 flex-wrap max-w-[860px] max-sm:px-5">

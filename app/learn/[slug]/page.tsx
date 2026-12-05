@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { RelatedReading } from '@/components/eeat/RelatedReading'
+import { extraLinks } from '@/lib/content/crossLinks'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { PRODUCTS, productBySlug, productFaqs } from '@/lib/content/products'
@@ -283,6 +285,8 @@ export default async function ProductPage({ params }: PageProps) {
           </Link>
         ))}
       </div>
+
+      <RelatedReading links={extraLinks(`/learn/${p.slug}`)} heading="Related questions" />
 
       <DisclosureLine />
     </article>
