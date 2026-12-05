@@ -8,12 +8,7 @@ import { Analytics as VercelAnalytics } from '@vercel/analytics/next'
 import { LeadGate } from '@/components/gate/LeadGate'
 import { NextStep } from '@/components/layout/NextStep'
 import { MobileActionBar } from '@/components/layout/MobileActionBar'
-import { MotionLayer, type MotionVariant } from '@/components/shared/MotionLayer'
-
-/** Motion language under trial. Unset means the site behaves as it does today. */
-const RAW_MOTION = process.env.NEXT_PUBLIC_MOTION_VARIANT
-const MOTION: MotionVariant | null =
-  RAW_MOTION === 'quiet' || RAW_MOTION === 'drawn' || RAW_MOTION === 'guided' ? RAW_MOTION : null
+import { MotionLayer } from '@/components/shared/MotionLayer'
 import { JsonLd } from '@/components/shared/JsonLd'
 import { organizationJsonLd, personJsonLd } from '@/lib/seo'
 import { SITE } from '@/lib/constants'
@@ -93,7 +88,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
-      data-motion={MOTION ?? undefined}
+      data-motion="on"
       lang="en"
       className={`${grotesk.variable} ${newsreader.variable} ${plexMono.variable} h-full`}
     >
@@ -109,7 +104,7 @@ export default function RootLayout({
         <NextStep />
         <Footer />
         <MobileActionBar />
-        {MOTION && <MotionLayer variant={MOTION} />}
+        <MotionLayer />
       </body>
     </html>
   )
