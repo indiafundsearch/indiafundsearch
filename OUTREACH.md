@@ -127,9 +127,9 @@ The easiest ten links you will get.
 >
 > Two small requests.
 >
-> One: could Beyond | JSL Wealth Management be added to your distributor or
+> One: could Beyond | JSL Wealth be added to your distributor or
 > partner listing, with a link to https://www.indiafundsearch.com? Entity
-> details: JSL Wealth Management Private Limited, Vadodara, ARN [number].
+> details: JSL Wealth Private Limited, Vadodara, ARN [number].
 >
 > Two: we publish plain-English education on PMS, AIF, SIF and GIFT City
 > structures, written for HNI and NRI investors, with no product names on the

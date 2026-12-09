@@ -23,8 +23,7 @@ nav/sheet numbers aligned 1:1 · **NRI corridor pages live 2026-08-02**
 ## ⏳ Pending FROM OWNER (none block promotion) — updated 2026-10-23
 
 1. **AMFI ARN** — rendering as the placeholder `XXXXX` at the owner's request
-   (byline on every content page, footer, /about). Held by JSL Wealth
-   Management Pvt Ltd. Replace the string in `lib/content/authors.ts`; the
+   (byline on every content page, footer, /about). Held by JSL Wealth Pvt Ltd. Replace the string in `lib/content/authors.ts`; the
    schema `identifier` switches on automatically once it is not a placeholder.
 2. **Headshot** — `image` in `lib/content/authors.ts` is null; byline and /about
    show the "YJ" monogram. Drop a square JPG in `/public` and set the path.

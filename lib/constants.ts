@@ -22,15 +22,13 @@ export const SITE = {
    * brands; this is the legal person a reader, or a regulator, needs named in
    * the privacy policy and the disclosures.
    *
-   * SPELLING, for the record. The 2023 certificate of incorporation reads
-   * "JSL WEALTH MANAGMENT PRIVATE LIMITED" — Managment, missing the second E.
-   * The owner confirmed (2026-08-05) that the spelling was corrected in the
-   * MCA records afterwards, so the site uses the corrected form. If anyone
-   * later compares this against that original certificate and thinks it is a
-   * typo on our side: it is not, it is the current registered name. The CIN
-   * below identifies the entity unambiguously regardless of spelling.
+   * NAME, for the record. The company was incorporated in 2023 under a longer
+   * name. The owner stated on 9 December 2026 that the registered name is now
+   * "JSL Wealth Private Limited", and the site uses that everywhere. The name
+   * was changed on the owner's word; it was not checked against MCA records
+   * from here, and neither was the CIN below, which is unchanged from before.
    */
-  legalEntity: 'JSL Wealth Management Private Limited',
+  legalEntity: 'JSL Wealth Private Limited',
   cin: 'U67110GJ2023PTC138431',
   registeredAddress: '136/137, Paradise Complex, Sayajigunj, Vadodara, Gujarat 390020, India',
   incorporated: '13 January 2023',

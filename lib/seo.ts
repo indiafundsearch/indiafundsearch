@@ -122,7 +122,7 @@ export function pageMeta({
 
 /**
  * Entity building. Google has to work out that "IndiaFundSearch", "Beyond" and
- * "JSL Wealth Management" are one organisation, and that the byline author is a
+ * "JSL Wealth" are one organisation, and that the byline author is a
  * real person attached to it. Left to itself it often does not. `sameAs` is the
  * standard way to say so: each URL is a corroborating profile Google already
  * knows, so the entity resolves instead of floating.
@@ -134,7 +134,8 @@ export function pageMeta({
 // Public URL changed to /in/yashjhaveriwealth in September 2026; the old slug redirects.
 const PERSON_PROFILES = ['https://www.linkedin.com/in/yashjhaveriwealth/']
 
-/** The company page, "Beyond | JSL Wealth Management". Verified 2026-08-05. */
+/** The company LinkedIn page. Verified 2026-08-05, when its title still carried
+ *  the company's earlier name; that title is edited on LinkedIn, not here. */
 const ORG_PROFILES = [
   'https://www.linkedin.com/company/beyond-jsl/',
   ...PERSON_PROFILES,

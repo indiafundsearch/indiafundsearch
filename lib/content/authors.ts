@@ -7,7 +7,7 @@
  *
  * ⚠️ TODO: VERIFY — AMFI ARN. The owner has asked for the visible placeholder
  * "XXXXX" until the real number is to hand (September 2026). The ARN is held by
- * JSL Wealth Management Private Limited. `ARN_IS_PLACEHOLDER` keeps the
+ * JSL Wealth Private Limited. `ARN_IS_PLACEHOLDER` keeps the
  * placeholder OUT of JSON-LD — a fake identifier in schema is worse than none —
  * while the byline and footer render it exactly as asked. Replace the string
  * and the flag goes false on its own.
@@ -33,10 +33,10 @@ export const AUTHORS: Author[] = [
     slug: 'yash-jhaveri',
     name: 'Yash Jhaveri',
     role: 'Founder & CEO, Beyond',
-    credential: 'Beyond · JSL Wealth Management · Vadodara',
-    arn: null, // TODO: VERIFY — AMFI ARN of JSL Wealth Management Pvt Ltd; owner to supply
+    credential: 'Beyond · JSL Wealth · Vadodara',
+    arn: null, // TODO: VERIFY — AMFI ARN of JSL Wealth Pvt Ltd; owner to supply
     bio: [
-      'Yash Jhaveri is the founder and CEO of Beyond, the wealth-distribution boutique behind IndiaFundSearch, based in Vadodara, Gujarat. Beyond operates within JSL Wealth Management Private Limited and is built on Jhaveri Securities Ltd, a securities business established in 1992.',
+      'Yash Jhaveri is the founder and CEO of Beyond, the wealth-distribution boutique behind IndiaFundSearch, based in Vadodara, Gujarat. Beyond operates within JSL Wealth Private Limited and is built on Jhaveri Securities Ltd, a securities business established in 1992.',
       'Before Beyond he spent ten years at Jhaveri Securities, from 2012 to 2023, distributing across the full spectrum — equities, mutual funds, PMS, AIFs, private equity, venture and structured products — to resident families, promoters and NRIs.',
       'Beyond distributes; it does not advise. His work is with resident Indian families and with NRIs in the United States, the United Kingdom and the Gulf, on the structures that sit above mutual funds.',
       'He read at the University of Manchester. He writes the education on this site himself, and its governing idea is that the answer is sometimes "not yet" — a site that never says so is a brochure.',
