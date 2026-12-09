@@ -1,4 +1,4 @@
-# SEO page tweaks – December 2026 (preview branch `seo-tweaks-dec`)
+# SEO page tweaks – December 2026 (preview branch `main-nh6ccz`)
 
 Eleven small changes approved by the owner on 9 December 2026. Preview only
 until merged.
