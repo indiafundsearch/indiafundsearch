@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { whatsappHref } from '@/lib/constants'
+import { whatsappHref, whatsappMessageFor } from '@/lib/constants'
 import { TrackedContactLink } from '@/components/analytics/TrackedContactLink'
 
 /** Pages where the bar would compete with the page's own primary action. */
@@ -45,7 +45,7 @@ export function MobileActionBar() {
         <TrackedContactLink
           channel="whatsapp"
           placement="sticky_bar"
-          href={whatsappHref()}
+          href={whatsappHref(whatsappMessageFor(pathname))}
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={shown ? 0 : -1}

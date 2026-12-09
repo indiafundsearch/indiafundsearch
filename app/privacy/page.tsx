@@ -48,7 +48,7 @@ export default function PrivacyPage() {
         <p>We only collect what you choose to give us. Depending on how you use the site, that can include:</p>
         <ul className="space-y-1.5 pl-1">
           {[
-            'Contact details you submit — name, email address, phone number and city/location.',
+            'Contact details you submit — name, email address, phone number, city/location and country of residence — and, if you choose to give it, the range you are looking to invest.',
             'Your message or enquiry text (contact form and GIFT City enquiries).',
             'The answers and shortlist you generate in the Fit Finder, if you ask us to email your blueprint.',
             'A one-time verification code (OTP) sent to your email to confirm it is yours.',

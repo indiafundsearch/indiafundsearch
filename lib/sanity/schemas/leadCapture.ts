@@ -34,6 +34,8 @@ export default defineType({
     defineField({ name: 'giftProduct', title: 'GIFT Product Enquired', type: 'string' }),
     defineField({ name: 'giftDirection', title: 'GIFT Direction', type: 'string' }),
     // Contact form
+    defineField({ name: 'country', title: 'Country of Residence', type: 'string' }),
+    defineField({ name: 'amountBand', title: 'Investment Amount Band', type: 'string' }),
     defineField({ name: 'interest', title: 'Interest Area', type: 'string' }),
     defineField({ name: 'message', title: 'Message', type: 'text', rows: 4 }),
     defineField({

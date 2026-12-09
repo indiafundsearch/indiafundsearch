@@ -25,7 +25,7 @@ const ROUTES = [
     bullets: [
       ['Invest in US dollars', 'no NRE/NRO bank account needed'],
       ['Full repatriation', 'capital and gains move freely, no FEMA friction'],
-      ['No Indian tax filing', 'most IFSC funds handle tax at the fund level'],
+      ['In most cases, no Indian tax filing', 'most IFSC funds handle tax at the fund level'],
       ['Indian strategies, offshore wrapper', 'concentrated equity, market-neutral, private credit'],
       ['One relationship', 'dollar statements, single point of contact'],
     ],

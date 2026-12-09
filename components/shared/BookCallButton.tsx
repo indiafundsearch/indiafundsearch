@@ -2,7 +2,7 @@ import { CONTACT } from '@/lib/constants'
 import { TrackedContactLink } from '@/components/analytics/TrackedContactLink'
 
 interface BookCallButtonProps {
-  placement: 'contact_page' | 'fit_results'
+  placement: 'contact_page' | 'fit_results' | 'uk_review'
   className?: string
 }
 

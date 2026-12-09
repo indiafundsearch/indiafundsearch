@@ -54,6 +54,8 @@ export const CONTACT = {
     "Hello team, I found IndiaFundSearch and I'm interested in GIFT City / global investing options. Could we set up a quick call?",
   /** Booking link — leave empty until a Calendly/Cal.com link exists; the
    *  "Book a conversation" CTAs hide themselves while this is blank. */
+  /** WhatsApp opening line used on the UK tax pages. */
+  whatsappMessageUk: "Hi, I'm UK-based and have a question about reporting funds.",
   calendlyUrl: '',
   /** Desk booking page (Google Calendar), supplied by the owner on 9 December
    *  2026. Used only by the "Book a 30-minute call" button on /contact and on
@@ -67,6 +69,12 @@ export const CONTACT = {
 export const whatsappHref = (message: string = CONTACT.whatsappMessage) =>
   `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`
 
+/** The WhatsApp opening line that suits the page the visitor is on. */
+export const whatsappMessageFor = (pathname: string): string =>
+  pathname.startsWith('/uk-tax') || pathname === '/nri/uk'
+    ? CONTACT.whatsappMessageUk
+    : CONTACT.whatsappMessage
+
 export const DISCLOSURE = {
   /**
    * The one line that appears on every page. The full text lives at
@@ -76,6 +84,9 @@ export const DISCLOSURE = {
    * link keeps the position visible without shouting it.
    */
   short: 'Education, not advice. We may earn referral fees when you invest through us.',
+  /** Footer, every page. Added December 2026 on the owner's instruction. */
+  regulatory:
+    'Beyond is a distributor, not a SEBI-registered investment adviser. Investments are subject to market risks. No returns are assured.',
   commission:
     'Beyond may earn distribution or referral fees from product providers when you invest through us. This is disclosed before any transaction. Our education content is written independently of these arrangements.',
   education:

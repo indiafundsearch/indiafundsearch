@@ -1,6 +1,7 @@
 import Link from 'next/link'
-import { CONTACT, DISCLOSURE, NAV_LINKS, SITE, whatsappHref } from '@/lib/constants'
+import { CONTACT, DISCLOSURE, NAV_LINKS, SITE } from '@/lib/constants'
 import { TrackedContactLink } from '@/components/analytics/TrackedContactLink'
+import { WhatsAppDeskLink } from '@/components/analytics/WhatsAppDeskLink'
 import { CookieSettingsLink } from '@/components/analytics/CookieSettingsLink'
 import { PRIMARY_AUTHOR } from '@/lib/content/authors'
 import { Logo } from '@/components/shared/Logo'
@@ -72,16 +73,9 @@ export function Footer() {
             </p>
             <ul className="space-y-2 font-sans text-[14px]">
               <li>
-                <TrackedContactLink
-                  channel="whatsapp"
-                  placement="footer"
-                  href={whatsappHref()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#c7d6ce] hover:text-white-warm transition-colors"
-                >
+                <WhatsAppDeskLink placement="footer" className="text-[#c7d6ce] hover:text-white-warm transition-colors">
                   WhatsApp the desk ↗
-                </TrackedContactLink>
+                </WhatsAppDeskLink>
               </li>
               {CONTACT.calendlyUrl && (
                 <li>
@@ -129,6 +123,7 @@ export function Footer() {
               Full disclosures
             </Link>
           </p>
+          <p className="text-[12.5px] leading-relaxed text-[#9db5aa] mt-2">{DISCLOSURE.regulatory}</p>
           <p className="font-mono text-[12px] tracking-[0.06em] text-[#9db5aa] pt-3">
             © {new Date().getFullYear()} {SITE.name} · All rights reserved ·{' '}
             <Link href="/privacy" className="hover:text-white-warm underline underline-offset-2">

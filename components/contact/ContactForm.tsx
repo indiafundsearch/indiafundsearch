@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { trackEvent } from '@/lib/analytics/ga'
+import { AMOUNT_BANDS } from '@/lib/content/contactForm'
 
 type State = 'idle' | 'sending' | 'sent' | 'error'
 
@@ -14,7 +15,7 @@ const INTERESTS = [
 
 export function ContactForm() {
   const [state, setState] = useState<State>('idle')
-  const [form, setForm] = useState({ email: '', phone: '', city: '', interest: INTERESTS[3], message: '' })
+  const [form, setForm] = useState({ email: '', phone: '', city: '', country: '', amountBand: '', interest: INTERESTS[3], message: '' })
 
   if (state === 'sent') {
     return (
@@ -39,6 +40,8 @@ export function ContactForm() {
           email: form.email,
           phone: form.phone || undefined,
           city: form.city || undefined,
+          country: form.country || undefined,
+          amountBand: form.amountBand || undefined,
           interest: form.interest,
           message: form.message || undefined,
         }),
@@ -77,6 +80,23 @@ export function ContactForm() {
           <input id="c-city" type="text" value={form.city} onChange={(e) => setForm((f) => ({ ...f, city: e.target.value }))} className={inputCls} />
         </div>
         <div>
+          <label htmlFor="c-country" className="font-mono text-[12px] tracking-[0.14em] uppercase text-slate block mb-1.5">
+            Country of residence
+          </label>
+          <input id="c-country" type="text" autoComplete="country-name" value={form.country} onChange={(e) => setForm((f) => ({ ...f, country: e.target.value }))} className={inputCls} />
+        </div>
+        <div>
+          <label htmlFor="c-amount" className="font-mono text-[12px] tracking-[0.14em] uppercase text-slate block mb-1.5">
+            Amount you are looking to invest
+          </label>
+          <select id="c-amount" value={form.amountBand} onChange={(e) => setForm((f) => ({ ...f, amountBand: e.target.value }))} className={inputCls}>
+            <option value="">Prefer not to say</option>
+            {AMOUNT_BANDS.map((band) => (
+              <option key={band} value={band}>{band}</option>
+            ))}
+          </select>
+        </div>
+        <div className="sm:col-span-2">
           <label htmlFor="c-interest" className="font-mono text-[12px] tracking-[0.14em] uppercase text-slate block mb-1.5">
             What brings you here
           </label>

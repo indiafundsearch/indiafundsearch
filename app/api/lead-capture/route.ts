@@ -7,6 +7,7 @@ import {
   type LeadSource,
 } from '@/lib/email/leadCaptureEmail'
 import { notifyDesk } from '@/lib/email/deskNotify'
+import { AMOUNT_BANDS } from '@/lib/content/contactForm'
 
 const VALID_SOURCES: LeadSource[] = [
   'Fit Finder',
@@ -27,7 +28,7 @@ const VALID_SOURCES: LeadSource[] = [
  */
 export async function POST(request: NextRequest) {
   const body = (await request.json().catch(() => null)) as
-    | (LeadCapturePayload & { email?: unknown; source?: unknown; phone?: unknown; city?: unknown })
+    | (LeadCapturePayload & { email?: unknown; source?: unknown; phone?: unknown; city?: unknown; country?: unknown; amountBand?: unknown })
     | null
 
   if (!body || typeof body.email !== 'string' || !body.email.includes('@')) {
@@ -41,6 +42,11 @@ export async function POST(request: NextRequest) {
   const email = body.email
   const phone = typeof body.phone === 'string' ? body.phone : undefined
   const city = typeof body.city === 'string' ? body.city : undefined
+  const country = typeof body.country === 'string' ? body.country.slice(0, 80) : undefined
+  const amountBand =
+    typeof body.amountBand === 'string' && (AMOUNT_BANDS as readonly string[]).includes(body.amountBand)
+      ? body.amountBand
+      : undefined
 
   // Save to Sanity.
   let leadId: string | undefined
@@ -50,6 +56,8 @@ export async function POST(request: NextRequest) {
       email,
       phone,
       city,
+      country,
+      amountBand,
       source,
       fitObjective: typeof body.fitObjective === 'string' ? body.fitObjective : undefined,
       fitHorizon: typeof body.fitHorizon === 'string' ? body.fitHorizon : undefined,
@@ -80,6 +88,8 @@ export async function POST(request: NextRequest) {
       phone,
       location: city,
       details: {
+        'Country of residence': country,
+        'Investment amount': amountBand,
         Interest: typeof body.interest === 'string' ? body.interest : undefined,
         Product: typeof body.giftProduct === 'string' ? body.giftProduct : undefined,
         Route: typeof body.giftDirection === 'string' ? body.giftDirection : undefined,
