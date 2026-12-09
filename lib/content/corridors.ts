@@ -396,6 +396,10 @@ const ORIGINAL: Corridor[] = [
         href: "/learn/aif-minimum-investment",
       },
       {
+        label: "NRIs in Qatar",
+        href: "/nri/qatar",
+      },
+      {
         label: "Which structure fits — the Fit Finder",
         href: "/fit-finder",
       },

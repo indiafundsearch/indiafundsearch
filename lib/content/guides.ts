@@ -123,7 +123,7 @@ export const GUIDE_HTML: Record<string, string> = {
 
   // ───────────────────────────────────────────────────────────── what-is-aif
   'what-is-aif': `
-<p class="lead">If mutual funds are the main hall, an AIF is the VIP room: higher entry, fewer rules.</p>
+<p class="lead">AIF stands for Alternative Investment Fund. If mutual funds are the main hall, an AIF is the VIP room: higher entry, fewer rules.</p>
 
 <h2>What is an AIF?</h2>
 <p>A privately pooled fund, registered with SEBI, that invests according to a stated plan. You hold <b>units</b>, not the underlying assets.</p>
@@ -228,6 +228,16 @@ export const GUIDE_HTML: Record<string, string> = {
 <p>In a <b>PMS</b>, every sale the manager makes is yours, that year. <b>A high-turnover PMS bills you tax annually even if you never withdraw a rupee.</b> Ask for turnover, not just performance.</p>
 <p>In an <b>AIF</b>, it depends. Categories I and II pass income through to you, keeping its character. Category III settles tax inside the fund, so what you receive is already net.</p>
 <p>The trap: comparing a Category III post-tax number against a PMS gross number. Find out which you are being shown. The <a href="/tax">tax schedule</a> has all of them.</p>
+
+<h2>Which is more tax efficient?</h2>
+<p>Neither by default. It depends on turnover and category.</p>
+<ul class="pts">
+<li><b>A low-turnover PMS</b> realises few gains each year, so most of the tax waits until shares are sold.</li>
+<li><b>A high-turnover PMS</b> realises gains every year, and those held under twelve months are taxed at the higher short-term rate.</li>
+<li><b>A Category I or II AIF</b> passes income through, so each part is taxed as what it is: gain, interest or dividend.</li>
+<li><b>A Category III AIF</b> generally settles tax inside the fund, typically at the maximum marginal rate.</li>
+</ul>
+<p>Compare what you keep after tax, on the same basis, and check the figures with your CA.</p>
 
 <h2>Liquidity: days, or years</h2>
 <p>Most equity PMS mandates have no lock-in. Exiting means selling your shares, and the money lands in days. But "liquid" still means selling into whatever market exists that week, which in a concentrated small-cap book is not always comfortable.</p>

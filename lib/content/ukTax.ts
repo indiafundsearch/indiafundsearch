@@ -36,7 +36,7 @@ export const UK_TAX: Answer[] = [
     question: 'HMRC reporting funds list: which Indian funds are on it',
     answer:
       'HMRC publishes the list of approved offshore reporting funds monthly. As at 4 November 2026, 19 India-domiciled or GIFT City parent funds held status across 71 share classes. The table below is the India-exposed extract, dated, with the method stated.',
-    metaTitle: 'HMRC Reporting Funds List: Indian Funds Extract',
+    metaTitle: 'HMRC List of Reporting Funds: Indian Funds Extract',
     metaDescription:
       'The India-exposed extract of HMRC\'s approved reporting funds list: 19 parent funds across 71 share classes, dated, with the method and three cautions.',
     sections: [

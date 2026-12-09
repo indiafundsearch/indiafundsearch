@@ -55,7 +55,8 @@ export const US_TAX: Answer[] = [
       { h: 'Why an Indian mutual fund is usually caught',
         body: ['The US statute does not name Indian funds. A foreign vehicle whose investors all have limited liability is a corporation for US tax purposes unless someone elects otherwise, and nobody does for a retail Indian mutual fund.'] },
       { h: 'One form per fund, per year',
-        body: ['One for each PFIC, and one for each PFIC held inside another. The small-holdings exception, $25,000 aggregate or $50,000 filing jointly, disappears the moment you sell or take a distribution.'] },
+        body: ['One for each PFIC, and one for each PFIC held inside another. The small-holdings exception, $25,000 aggregate or $50,000 filing jointly, disappears the moment you sell or take a distribution.',
+               'For who is caught, see <a href="/us-tax/form-8621-filing-requirements">who has to file Form 8621</a>. For what the form asks, see the <a href="/us-tax/form-8621-instructions">Form 8621 instructions in plain English</a>.'] },
       { h: 'The year never closes until you file',
         body: ['A normal tax year closes after three years. One in which a required Form 8621 was never filed stays open indefinitely.'] },
       { h: 'What to do next',
@@ -273,15 +274,15 @@ export const US_TAX: Answer[] = [
   {
     ...base,
     slug: 'form-8802',
-    question: 'What is Form 8802, and when do you need it?',
+    question: 'What is Form 8802, and how does it get you Form 6166?',
     answer:
       'Form 8802 is how a US taxpayer asks the IRS to certify US tax residency. The IRS responds with Form 6166. You need that certificate before India will give you treaty relief on Indian income, and it is step one of a three-step chain.',
-    metaTitle: 'Form 8802: US Residency Certification for India Relief',
+    metaTitle: 'Form 8802 and Form 6166: US Residency Certification',
     metaDescription:
       'Form 8802 asks the IRS to certify your US tax residency and issue Form 6166. Why it comes before any India treaty claim, and what follows it in the chain.',
     sections: [
       { h: 'What it does',
-        body: ['Form 8802 is an application asking the IRS to confirm that you were a US tax resident for a given year. Form 6166, the letter of US residency certification that comes back, is what a foreign tax authority wants to see.'] },
+        body: ['Form 8802 is an application asking the IRS to confirm that you were a US tax resident for a given year. Form 6166, the letter of US residency certification that comes back, is what a foreign tax authority wants to see. The full chain is in <a href="/us-tax/us-tax-residency-certificate">how a US resident gets a tax residency certificate</a>.'] },
       { h: 'Why an NRI in the US needs it',
         body: ['India will not apply a treaty rate on your say-so. It asks for a residency certificate issued by the government of the country you claim to be resident in.'] },
       { h: 'Timing is the practical problem',

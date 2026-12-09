@@ -393,6 +393,17 @@ export const CORRIDORS_GULF: Corridor[] = [
       },
     ],
     qas: [
+      // Added December 2026. CA CHECK: every rate in this answer.
+      {
+        q: "How is an Oman-resident NRI taxed on Indian investments today?",
+        a: [
+          "Two countries could tax you. Today only one does.",
+          "<b>India</b> taxes the gain first. Listed shares and equity fund units held over twelve months: 12.5% on gains above ₹1.25 lakh in a tax year. Within twelve months: 20%. Surcharge and cess are extra, and tax is deducted when you are paid.",
+          "<b>Oman</b> has no personal income tax in force until the start of 2028.",
+          "The agreement between the two decides what India may keep: gains on shares, yes; gains on fund units, arguable; dividends, capped at 12.5% in the 1997 text. The answers below take each in turn.",
+        ],
+        sources: [SRC.act2025, OM.treaty, OM.pit],
+      },
       untestedQA("Oman", "Article 15 of the India–Oman agreement"),
       {
         q: "What changes for NRIs in Oman in 2028?",
@@ -447,13 +458,14 @@ export const CORRIDORS_GULF: Corridor[] = [
       CHECK_RECORDS,
       CHECK_STATUS,
     ],
-    metaTitle: "NRI Investing from Oman: Mutual Funds, Tax and 2028",
+    metaTitle: "Mutual Funds for NRIs in Oman: Tax and the 2028 Change",
     metaDescription:
       "How India taxes an Oman-resident NRI's shares and mutual funds, what the India–Oman treaty says, and what Oman's 5% personal income tax means from 2028.",
     related: [
       ...RELATED_COMMON,
       { label: "NRIs in the UAE: where the tribunal rulings come from", href: "/nri/uae" },
       { label: "NRIs in Saudi Arabia", href: "/nri/saudi-arabia" },
+      { label: "NRIs in Qatar", href: "/nri/qatar" },
     ],
     ...NEW_COMMON,
     sources: [OM.treaty, OM.list, OM.pit, SRC.faizal, SRC.anushka, KANOI, OECD_CRS, ...INDIA_SOURCES],
@@ -748,6 +760,7 @@ export const CORRIDORS_GULF_NO_TEXT: Corridor[] = [
       ...RELATED_COMMON,
       { label: "NRIs in the UAE: where the tribunal rulings come from", href: "/nri/uae" },
       { label: "NRIs in Saudi Arabia", href: "/nri/saudi-arabia" },
+      { label: "NRIs in Qatar", href: "/nri/qatar" },
     ],
     ...NEW_COMMON,
     sources: [KW.pib, SRC.faizal, SRC.anushka, OECD_CRS, ...INDIA_SOURCES],
@@ -850,6 +863,7 @@ export const CORRIDORS_GULF_NO_TEXT: Corridor[] = [
       ...RELATED_COMMON,
       { label: "NRIs in the UAE: the treaty Bahrain does not have", href: "/nri/uae" },
       { label: "NRIs in Hong Kong: same result, different reason", href: "/nri/hong-kong" },
+      { label: "NRIs in Qatar", href: "/nri/qatar" },
     ],
     ...NEW_COMMON,
     sources: [BH.mea, SRC.faizal, OECD_CRS, ...INDIA_SOURCES],

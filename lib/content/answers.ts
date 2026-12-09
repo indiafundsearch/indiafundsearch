@@ -568,6 +568,18 @@ export const ANSWERS: Answer[] = [
           '<b>What it can hold.</b> A Category III AIF that has taken foreign investment is restricted to instruments an FPI may hold.',
         ],
       },
+      // Added December 2026. CA CHECK: every line of this section.
+      {
+        h: 'How is an NRI taxed on an AIF?',
+        body: [
+          'India taxes it first, and the category decides how. The <a href="/tax">tax schedule</a> sets the categories side by side, and your <a href="/nri">country guide</a> covers what happens at home.',
+        ],
+        points: [
+          '<b>Category I and II.</b> Income passes through and keeps its character. You report it in India, and tax is deducted on distributions.',
+          '<b>Category III.</b> Tax is generally settled inside the fund, so you receive a post-tax return. The mechanics vary with how the fund is set up.',
+          '<b>Your country of residence.</b> It may tax the same income again, by its own rules. A treaty rate in India needs a residency certificate and India\'s online treaty form.',
+        ],
+      },
       {
         h: 'Will a fund actually accept you?',
         body: [

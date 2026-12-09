@@ -93,6 +93,14 @@ export const GIFT_CITY: Answer[] = [
           '<b>KYC with the fund.</b> PAN, Indian address proof, and the LRS declaration.',
           '<b>Report it.</b> Foreign assets, including GIFT City fund units, go on Schedule FA of your return every year you hold them.',
         ] },
+      // Added December 2026. CA CHECK: the two bank-account statements below.
+      { h: 'Do you need to open a GIFT City account?',
+        body: ['Not a bank account. To invest in a fund, the "account" is your investor record with the fund management entity, opened through its KYC.'],
+        points: [
+          '<b>NRI or foreign investor.</b> Your existing overseas bank account funds the subscription and receives the redemption.',
+          '<b>Resident Indian.</b> Your Indian bank remits under the liberalised remittance scheme, and the fund opens your investor record.',
+          '<b>A bank account at GIFT City is a different product.</b> A foreign-currency account with a bank\'s GIFT City unit has its own rules. This page covers funds.',
+        ] },
       { h: 'Who is on the other side?',
         body: ['A fund management entity registered with the IFSCA runs the fund and handles onboarding, KYC and fund-level tax. Funds differ in paperwork and timeline, not regulator.'] },
       { h: 'What to have ready before you start',
