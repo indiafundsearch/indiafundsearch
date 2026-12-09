@@ -55,6 +55,11 @@ export const CONTACT = {
   /** Booking link — leave empty until a Calendly/Cal.com link exists; the
    *  "Book a conversation" CTAs hide themselves while this is blank. */
   calendlyUrl: '',
+  /** Desk booking page (Google Calendar), supplied by the owner on 9 December
+   *  2026. Used only by the "Book a 30-minute call" button on /contact and on
+   *  the Fit Finder results. Kept apart from calendlyUrl so the footer and
+   *  lead-email booking links stay off until the owner asks for them. */
+  bookingUrl: 'https://calendar.app.google/udNjD2zzNfaSGLpF8',
   /** Desk email — also receives instant new-lead notifications. */
   email: 'hello@jslwealth.in',
 } as const

@@ -1,0 +1,28 @@
+import { CONTACT } from '@/lib/constants'
+import { TrackedContactLink } from '@/components/analytics/TrackedContactLink'
+
+interface BookCallButtonProps {
+  placement: 'contact_page' | 'fit_results'
+  className?: string
+}
+
+/**
+ * "Book a 30-minute call". Opens the desk's booking page in a new tab and
+ * records a `contact_click`. A click is interest, not a booked meeting.
+ * Renders nothing while no booking link is configured.
+ */
+export function BookCallButton({ placement, className = '' }: BookCallButtonProps) {
+  if (!CONTACT.bookingUrl) return null
+  return (
+    <TrackedContactLink
+      channel="booking"
+      placement={placement}
+      href={CONTACT.bookingUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`inline-block font-sans text-[14px] font-medium tracking-[0.08em] uppercase px-6 py-3.5 rounded-[3px] border-[1.5px] border-bronze bg-bronze text-white-warm hover:bg-ink hover:border-ink transition-colors ${className}`}
+    >
+      Book a 30-minute call →
+    </TrackedContactLink>
+  )
+}

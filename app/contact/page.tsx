@@ -4,6 +4,7 @@ import { ContactForm } from '@/components/contact/ContactForm'
 import { DisclosureLine } from '@/components/shared/DisclosureLine'
 import { CONTACT, DISCLOSURE, SHEETS, whatsappHref, SITE } from '@/lib/constants'
 import { TrackedContactLink } from '@/components/analytics/TrackedContactLink'
+import { BookCallButton } from '@/components/shared/BookCallButton'
 import { pageMeta } from '@/lib/seo'
 
 export const metadata: Metadata = pageMeta({
@@ -26,7 +27,13 @@ export default function ContactPage() {
           answer nobody else gives you:{' '}
           <em className="text-bronze italic">&ldquo;you don&apos;t need any of this yet.&rdquo;</em>
         </p>
-        <p className="font-mono text-[12px] tracking-[0.12em] uppercase text-slate mt-4">
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <BookCallButton placement="contact_page" />
+          <span className="font-mono text-[12px] tracking-[0.08em] uppercase text-slate">
+            Pick a slot · or write to us below
+          </span>
+        </div>
+        <p className="font-mono text-[12px] tracking-[0.12em] uppercase text-slate mt-5">
           {SITE.city}, {SITE.state} · {SITE.lineage} ·{' '}
           <Link href="/about" className="text-bronze border-b border-bronze-soft hover:text-ink normal-case tracking-normal">
             Who you are talking to

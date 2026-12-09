@@ -10,6 +10,7 @@ import {
   type FitAnswers,
 } from '@/lib/utils/fitScoring'
 import { trackEvent } from '@/lib/analytics/ga'
+import { BookCallButton } from '@/components/shared/BookCallButton'
 
 interface FitResultsProps {
   answers: FitAnswers
@@ -183,6 +184,13 @@ export function FitResults({ answers, onReset }: FitResultsProps) {
             </p>
           </>
         )}
+      </div>
+
+      <div className="mt-6 border border-line bg-white-warm px-6 py-5 max-sm:px-5 flex flex-wrap items-center justify-between gap-4">
+        <p className="font-serif text-[17px] text-ink-soft max-w-[46ch]">
+          Prefer to talk the shortlist through? Pick a slot with the desk.
+        </p>
+        <BookCallButton placement="fit_results" />
       </div>
 
       <div className="flex justify-between mt-6 flex-wrap gap-3">
