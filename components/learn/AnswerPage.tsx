@@ -15,6 +15,9 @@ import { DisclosureLine } from '@/components/shared/DisclosureLine'
 const slugify = (text: string) =>
   text.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60)
 
+/** True only on the live site. Preview deployments and local builds are not. */
+const IS_PRODUCTION = process.env.VERCEL_ENV === 'production'
+
 /**
  * One question, one page. Deliberately not collapsible: these run about 600
  * words, and the whole point is that the answer is readable the moment the page
@@ -22,7 +25,7 @@ const slugify = (text: string) =>
  * context, because that is the passage search and answer engines quote.
  */
 export function AnswerPage({
-  answer,
+  answer: fullAnswer,
   children,
   basePath = '/learn',
   hubLabel = `Sheet ${SHEETS.fundamentals.no} — Learn`,
@@ -39,6 +42,10 @@ export function AnswerPage({
   hubHref?: string
   marketNote?: string
 }) {
+  // Sections awaiting a CA check show on previews only, never in production.
+  const answer = IS_PRODUCTION
+    ? { ...fullAnswer, sections: fullAnswer.sections.filter((sec) => !sec.pendingCaCheck) }
+    : fullAnswer
   const path = `${basePath}/${answer.slug}`
 
   // Contextual links, first mention only, never in the capsule (rule 5).

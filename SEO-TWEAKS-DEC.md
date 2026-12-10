@@ -23,3 +23,13 @@ on the live site. They are listed because they now appear in new places.
 - `/nri/oman`: title now "Mutual Funds for NRIs in Oman: Tax and the 2028 Change".
 - `/learn/what-is-aif`: first line states the full form.
 - `/nri/qatar`: linked from the UAE, Oman, Kuwait and Bahrain guides (Saudi Arabia and the `/nri` hub already linked it).
+
+## Added 10 December 2026
+
+| Page | Change | Claims to confirm |
+|---|---|---|
+| `/learn/aif-categories-explained` | New section "How is a Category III AIF taxed?" **Hidden on the live site until the CA clears it** (flag `pendingCaCheck` in `lib/content/answers.ts`; shows on previews only) | (1) A Category III AIF is typically taxed inside the fund at the maximum marginal rate. (2) The investor receives a post-tax NAV. (3) The treatment is scheme-specific and depends on how the fund's trust is set up and on the kind of income |
+| `/us-tax/form-8621` | Search description now opens "Form 8621 is the US information return for a PFIC." The page's first line already answered the question | None new |
+| `/learn/aif-minimum-investment` | Title now "AIF Minimum Investment: ₹1 Crore, and Who Is Exempt" | None new |
+
+To publish the Category III section after the CA check: delete the line `pendingCaCheck: true,` and merge.

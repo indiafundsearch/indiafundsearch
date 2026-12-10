@@ -32,6 +32,12 @@ export interface AnswerSection {
   body: string[]
   /** Optional bullet list rendered after the paragraphs. */
   points?: string[]
+  /**
+   * True while the section's tax claims await the owner's CA. Such a section
+   * shows on preview deployments only and is left out of the production site,
+   * so merging the branch cannot publish it. Remove the flag to publish.
+   */
+  pendingCaCheck?: boolean
 }
 
 export interface Answer {
@@ -606,7 +612,7 @@ export const ANSWERS: Answer[] = [
     question: 'What is the minimum investment in an AIF?',
     answer:
       '₹1 crore. SEBI sets it, and an AIF cannot accept less from an investor. Employees and directors of the fund or its manager can come in at ₹25 lakh, and accredited investors have no minimum. Usually it is a commitment drawn down over years, not a single cheque.',
-    metaTitle: "AIF Minimum Investment in India: ₹1 Crore Rule",
+    metaTitle: "AIF Minimum Investment: ₹1 Crore, and Who Is Exempt",
     metaDescription:
       "The AIF minimum is ₹1 crore, usually committed and drawn down rather than paid at once. Who is exempt, the corpus floor, and why angel funds now have none.",
     sections: [
@@ -1121,6 +1127,15 @@ export const ANSWERS: Answer[] = [
         points: [
           '<b>Category I and II are pass-through.</b> Income is taxed in your hands, as though you had invested directly, and keeps its original character. The fund sends you a statement and you report it.',
           '<b>Category III is not.</b> Tax is generally settled inside the fund, so what reaches you is post-tax and you report nothing further.',
+        ],
+      },
+      // Added December 2026. CA CHECK: every line. Hidden in production until cleared.
+      {
+        h: 'How is a Category III AIF taxed?',
+        pendingCaCheck: true,
+        body: [
+          'Typically inside the fund, at the <b>maximum marginal rate</b>. What reaches you is a post-tax NAV.',
+          'The treatment is scheme-specific. It depends on how the fund\'s trust is set up and on the kind of income it earns, so confirm it against the fund documents with your CA.',
         ],
       },
       {

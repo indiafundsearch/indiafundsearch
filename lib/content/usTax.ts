@@ -48,7 +48,7 @@ export const US_TAX: Answer[] = [
       'Form 8621 is the US information return for a passive foreign investment company. A US taxpayer holding an Indian mutual fund, or most pooled Indian funds, generally files one per fund, per year held. It is separate from the FBAR and Form 8938.',
     metaTitle: 'Form 8621: Who Files It and Why It Matters',
     metaDescription:
-      'What Form 8621 is, who must file it, why holders of Indian mutual funds are usually caught, and why an unfiled year never closes. For US taxpayers.',
+      'Form 8621 is the US information return for a PFIC. Who must file it, why holders of Indian mutual funds are usually caught, and why an unfiled year never closes.',
     sections: [
       { h: 'What the form is for',
         body: ['It is an information return filed alongside your tax return. A PFIC is any foreign corporation where 75% or more of gross income is passive, or 50% or more of assets on average produce passive income.'] },
