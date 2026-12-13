@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { trackEvent } from '@/lib/analytics/ga'
+import { AMOUNT_BANDS } from '@/lib/content/contactForm'
 
 type State = 'idle' | 'sending' | 'sent' | 'error'
 
@@ -13,7 +14,7 @@ type State = 'idle' | 'sending' | 'sent' | 'error'
  */
 export function CorridorAccessForm({ country, label }: { country: string; label: string }) {
   const [state, setState] = useState<State>('idle')
-  const [form, setForm] = useState({ email: '', phone: '' })
+  const [form, setForm] = useState({ email: '', phone: '', amountBand: '' })
 
   if (state === 'sent') {
     return (
@@ -40,6 +41,7 @@ export function CorridorAccessForm({ country, label }: { country: string; label:
           source: 'Corridor Access List',
           email: form.email,
           phone: form.phone || undefined,
+          amountBand: form.amountBand || undefined,
           interest: label,
         }),
       })
@@ -101,6 +103,28 @@ export function CorridorAccessForm({ country, label }: { country: string; label:
             onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
             className={inputCls}
           />
+        </div>
+        <div className="sm:col-span-2">
+          <label
+            htmlFor="ca-amount"
+            className="font-mono text-[12px] tracking-[0.14em] uppercase text-slate block mb-1.5"
+          >
+            Rough amount you are looking to invest
+          </label>
+          <select
+            id="ca-amount"
+            value={form.amountBand}
+            onChange={(e) => setForm((f) => ({ ...f, amountBand: e.target.value }))}
+            className={inputCls}
+          >
+            <option value="">Prefer not to say</option>
+            {AMOUNT_BANDS.map((band) => (
+              <option key={band} value={band}>{band}</option>
+            ))}
+          </select>
+          <p className="font-serif italic text-[14px] text-slate mt-1.5">
+            Optional. Minimums differ by structure, so this tells the desk which houses to check.
+          </p>
         </div>
       </div>
 
