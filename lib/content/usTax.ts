@@ -211,9 +211,8 @@ export const US_TAX: Answer[] = [
     metaDescription:
       'How PFIC gains are taxed by default: allocation across the holding period, the top marginal rate, and the interest charge. Why an election changes this.',
     sections: [
-      // Added December 2026. CPA CHECK: every line. Hidden in production until cleared.
+      // Added December 2026. CPA CHECK: every line. Published 13 December 2026 on the owner's instruction, before the check.
       { h: 'How are PFIC gains taxed?',
-        pendingCaCheck: true,
         body: ['As ordinary income, not as a capital gain, unless an election applies.',
                'By default the gain is treated as earned evenly over the years you held the fund. Each earlier year\'s share is taxed at the highest ordinary rate for that year, and interest is added for the time since.',
                'An election changes when the income is taxed. It does not turn it into a long-term capital gain.'] },

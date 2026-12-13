@@ -49,3 +49,12 @@ Seven tweaks approved by the owner. Preview only until merged.
 | `/learn/aif-minimum-investment` | New section "Is the minimum lower for a credit or debt AIF?" | ₹1 crore applies to every category and strategy; no lower minimum for credit or debt funds; same exceptions (employees and directors at ₹25 lakh, accredited investors exempt) | CA | SEBI (Alternative Investment Funds) Regulations, 2012, **regulation 10(c)**, as last amended 14 July 2026, read on sebi.gov.in 13 December 2026 |
 
 To publish the PFIC section after the CPA check: delete its `pendingCaCheck: true,` line and merge.
+
+## Status change, 13 December 2026
+
+The owner instructed that both hidden sections go live without waiting for review:
+
+- `/us-tax/pfic-tax-rate`, "How are PFIC gains taxed?" – **live, NOT yet checked by a CPA.**
+- `/learn/aif-categories-explained`, "How is a Category III AIF taxed?" – **live, NOT yet checked by a CA.**
+
+The notes above saying these are hidden on the live site no longer apply. The claims to confirm are unchanged and remain listed above. The `pendingCaCheck` flag still exists in the code for future use; no section currently carries it.

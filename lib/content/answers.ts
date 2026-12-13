@@ -1137,10 +1137,9 @@ export const ANSWERS: Answer[] = [
           '<b>Category III is not.</b> Tax is generally settled inside the fund, so what reaches you is post-tax and you report nothing further.',
         ],
       },
-      // Added December 2026. CA CHECK: every line. Hidden in production until cleared.
+      // Added December 2026. CA CHECK: every line. Published 13 December 2026 on the owner's instruction, before the check.
       {
         h: 'How is a Category III AIF taxed?',
-        pendingCaCheck: true,
         body: [
           'Typically inside the fund, at the <b>maximum marginal rate</b>. What reaches you is a post-tax NAV.',
           'The treatment is scheme-specific. It depends on how the fund\'s trust is set up and on the kind of income it earns, so confirm it against the fund documents with your CA.',
