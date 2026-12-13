@@ -213,10 +213,10 @@ export const GIFT_CITY: Answer[] = [
   {
     ...base,
     slug: 'funds-list',
-    question: 'What funds are available in GIFT City?',
+    question: 'GIFT City funds in India: what is available?',
     answer:
       'Two shelves. Inbound: India-dedicated strategies for NRIs and foreign investors, mostly IFSC feeder vehicles into Indian equity, government securities, infrastructure debt, real estate debt and private equity secondaries. Outbound: global funds for resident Indians. Named products sit behind an eligibility gate, because they are private placements.',
-    metaTitle: 'GIFT City Funds List: What Is Available',
+    metaTitle: 'GIFT City Funds in India: The List by Category',
     metaDescription:
       'The categories of fund available in GIFT City on the inbound and outbound routes, how the shelf is curated, and why named products are not listed publicly.',
     sections: [

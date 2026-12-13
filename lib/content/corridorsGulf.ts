@@ -735,6 +735,15 @@ export const CORRIDORS_GULF_NO_TEXT: Corridor[] = [
           "Is there a limitation-of-benefits article, and does it reach individuals?",
         ],
       },
+      // Added December 2026. CA CHECK: every line of this answer.
+      {
+        q: "Can I start a SIP in an Indian mutual fund from Kuwait?",
+        a: [
+          "A SIP is a standing monthly purchase, so the same rules apply as for a single purchase. It runs from your NRE or NRO account in India, once your fund records show you as a non-resident.",
+          "Each instalment is its own purchase, with its own cost and its own twelve-month holding period. Tax on a sale is worked out instalment by instalment.",
+          "Whether a fund house accepts an investor resident in Kuwait is that house's decision. Ask before you set up the mandate.",
+        ],
+      },
       indiaPaperworkQA(
         "For Kuwait that is a certificate from its tax authorities confirming you are resident there.",
       ),

@@ -33,3 +33,19 @@ on the live site. They are listed because they now appear in new places.
 | `/learn/aif-minimum-investment` | Title now "AIF Minimum Investment: ₹1 Crore, and Who Is Exempt" | None new |
 
 To publish the Category III section after the CA check: delete the line `pendingCaCheck: true,` and merge.
+
+## Added 13 December 2026
+
+Seven tweaks approved by the owner. Preview only until merged.
+
+| Page | Change | Claims to confirm | Who | Source read |
+|---|---|---|---|---|
+| `/learn/what-is-pms` | First line states the full form, Portfolio Management Service | None | – | – |
+| `/us-tax/form-8621` | New section "What each part of the form covers" | The six part titles and what each is for (Part I summary; II elections; III QEF income; IV mark-to-market; V distributions and disposals under the default regime; VI status of earlier deferral elections) | CPA | IRS Instructions for Form 8621, Rev. December 2025, read 13 December 2026 |
+| `/us-tax/pfic-tax-rate` | New opening section "How are PFIC gains taxed?" **Hidden on the live site until the CPA clears it** (flag `pendingCaCheck` in `lib/content/usTax.ts`) | (1) Ordinary income, not capital gain, unless an election applies. (2) By default the gain is spread evenly over the holding period, each earlier year taxed at that year's highest ordinary rate, with interest. (3) An election changes timing and does not produce long-term capital gain | CPA | Restates the page's existing text; no figure quoted |
+| `/us-tax/form-8802` | New section "How the fee is paid, and how long to allow" | (1) Not processed until the user fee is paid; fee non-refundable. (2) Payable online through Pay.gov, with a copy of the form uploaded. (3) The form is still filed by mail or fax. (4) The IRS asks applicants to apply ahead and states a lead time | CPA | IRS Instructions for Form 8802, Rev. October 2026, read 13 December 2026. No amounts or day counts printed |
+| `/nri/kuwait` | New answer "Can I start a SIP in an Indian mutual fund from Kuwait?" | (1) A SIP runs from an NRE or NRO account once records show non-resident status. (2) Each instalment has its own cost and its own twelve-month holding period. (3) Acceptance of a Kuwait resident is each fund house's decision | CA | **Not read at source.** General position, consistent with the site's NRE/NRO page |
+| `/gift-city/funds-list` | Title "GIFT City Funds in India: The List by Category"; H1 "GIFT City funds in India: what is available?" | None | – | – |
+| `/learn/aif-minimum-investment` | New section "Is the minimum lower for a credit or debt AIF?" | ₹1 crore applies to every category and strategy; no lower minimum for credit or debt funds; same exceptions (employees and directors at ₹25 lakh, accredited investors exempt) | CA | SEBI (Alternative Investment Funds) Regulations, 2012, **regulation 10(c)**, as last amended 14 July 2026, read on sebi.gov.in 13 December 2026 |
+
+To publish the PFIC section after the CPA check: delete its `pendingCaCheck: true,` line and merge.

@@ -57,6 +57,17 @@ export const US_TAX: Answer[] = [
       { h: 'One form per fund, per year',
         body: ['One for each PFIC, and one for each PFIC held inside another. The small-holdings exception, $25,000 aggregate or $50,000 filing jointly, disappears the moment you sell or take a distribution.',
                'For who is caught, see <a href="/us-tax/form-8621-filing-requirements">who has to file Form 8621</a>. For what the form asks, see the <a href="/us-tax/form-8621-instructions">Form 8621 instructions in plain English</a>.'] },
+      // Added December 2026. CPA CHECK: the part descriptions.
+      { h: 'What each part of the form covers',
+        body: ['Six parts. You complete the ones that match how you hold the fund and which election, if any, you have made.'],
+        points: [
+          '<b>Part I, summary of annual information.</b> Which fund, how many shares, and what they were worth at year end.',
+          '<b>Part II, elections.</b> Where you choose a treatment other than the default, such as the QEF or mark-to-market election.',
+          '<b>Part III, income from a QEF.</b> Your share of the fund\'s income, if a QEF election is in place.',
+          '<b>Part IV, mark-to-market.</b> The year\'s gain or loss, if that election is in place.',
+          '<b>Part V, distributions and disposals.</b> The default regime: what you received from the fund or made on selling it.',
+          '<b>Part VI, earlier deferral elections.</b> The status of a past election to defer tax on QEF income.',
+        ] },
       { h: 'The year never closes until you file',
         body: ['A normal tax year closes after three years. One in which a required Form 8621 was never filed stays open indefinitely.'] },
       { h: 'What to do next',
@@ -200,6 +211,12 @@ export const US_TAX: Answer[] = [
     metaDescription:
       'How PFIC gains are taxed by default: allocation across the holding period, the top marginal rate, and the interest charge. Why an election changes this.',
     sections: [
+      // Added December 2026. CPA CHECK: every line. Hidden in production until cleared.
+      { h: 'How are PFIC gains taxed?',
+        pendingCaCheck: true,
+        body: ['As ordinary income, not as a capital gain, unless an election applies.',
+               'By default the gain is treated as earned evenly over the years you held the fund. Each earlier year\'s share is taxed at the highest ordinary rate for that year, and interest is added for the time since.',
+               'An election changes when the income is taxed. It does not turn it into a long-term capital gain.'] },
       { h: 'Why the question has no single answer',
         body: ['The default regime allocates the gain across every year you held the fund, each taxed at that year\'s highest ordinary rate. There is no capital-gains treatment and no offsetting deduction, and interest is charged at the IRS underpayment rate.'] },
       { h: 'What an election changes',
@@ -288,6 +305,14 @@ export const US_TAX: Answer[] = [
       { h: 'Timing is the practical problem',
         body: ['Processing is not immediate, and the certificate is issued for a specific year. Applying late, or for the wrong year, is the most common way this goes wrong.',
                'The IRS charges a user fee for Form 8802 and publishes a processing time; both change, so we do not print them. Confirm the current figures with your US CPA or Enrolled Agent when you file. The certificate has to exist before the Indian payer can apply treaty rates.'] },
+      // Added December 2026. CPA CHECK: the fee and filing steps.
+      { h: 'How the fee is paid, and how long to allow',
+        body: ['The IRS does not process the application until the user fee is paid, and the fee is not refundable.'],
+        points: [
+          '<b>Paying.</b> The fee can be paid online through Pay.gov, where you also upload a copy of the form to match the payment.',
+          '<b>Filing.</b> Paying online does not file the application. The form itself still goes to the IRS by mail or fax.',
+          '<b>Timing.</b> The IRS instructions ask you to apply well ahead of the date you need the certificate, and give the lead time. Build it into any Indian redemption or dividend date.',
+        ] },
       { h: 'What to do next', body: [CPA] },
     ],
     faqs: [

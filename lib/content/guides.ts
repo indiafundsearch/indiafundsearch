@@ -37,7 +37,7 @@ const SEBI_AIF =
 export const GUIDE_HTML: Record<string, string> = {
   // ───────────────────────────────────────────────────────────── what-is-pms
   'what-is-pms': `
-<p class="lead">A mutual fund is a restaurant. A PMS is a personal chef.</p>
+<p class="lead">PMS stands for Portfolio Management Service. A mutual fund is a restaurant. A PMS is a personal chef.</p>
 
 <h2>What is a PMS?</h2>
 <p>A managed account. A SEBI-registered manager buys and sells shares <b>directly in your own demat account</b>. You hold the shares in your name, not units of a pool.</p>

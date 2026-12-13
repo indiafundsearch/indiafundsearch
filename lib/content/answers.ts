@@ -622,6 +622,14 @@ export const ANSWERS: Answer[] = [
           'An AIF shall not accept from an investor an investment of value less than <b>one crore rupees</b>. Employees and directors of the AIF or its manager may invest ₹25 lakh. The clause does not apply to accredited investors.',
         ],
       },
+      // Added December 2026. CA CHECK. Read at source: SEBI (AIF) Regulations, 2012,
+      // regulation 10(c), as last amended 14 July 2026.
+      {
+        h: 'Is the minimum lower for a credit or debt AIF?',
+        body: [
+          'No. Regulation 10(c) sets ₹1 crore for an AIF of any category and any strategy. A private credit or debt fund has the same minimum as an equity one, and the same two exceptions.',
+        ],
+      },
       {
         h: 'Is ₹1 crore payable upfront?',
         body: [
