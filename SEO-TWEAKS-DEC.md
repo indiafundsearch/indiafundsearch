@@ -58,3 +58,8 @@ The owner instructed that both hidden sections go live without waiting for revie
 - `/learn/aif-categories-explained`, "How is a Category III AIF taxed?" – **live, NOT yet checked by a CA.**
 
 The notes above saying these are hidden on the live site no longer apply. The claims to confirm are unchanged and remain listed above. The `pendingCaCheck` flag still exists in the code for future use; no section currently carries it.
+
+## Copy fixes, 13 December 2026
+
+- `/uk-tax/hmrc-reporting-funds-list`: the method note printed the August file's row count (1,24,141). It now prints the 4 November 2026 file's count, 1,25,908, from the single constant `HMRC_FILE_ROWS`. The intro's "more than 125,000" was already right and is unchanged.
+- `/gift-city`: "A currency hedge that pays" is now "A currency hedge"; the LRS limit reads "US $250,000 per person per financial year".
