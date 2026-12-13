@@ -36,6 +36,8 @@ export interface HmrcFund {
 
 /** The date on HMRC's published file, not the date we looked. */
 export const AS_OF = '4 November 2026'
+/** Share-class rows in that file, every jurisdiction. Update with AS_OF. */
+export const HMRC_FILE_ROWS = 125908
 export const HMRC_SOURCE =
   'https://www.gov.uk/government/publications/offshore-funds-list-of-reporting-funds'
 

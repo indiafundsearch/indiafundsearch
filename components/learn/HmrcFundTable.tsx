@@ -1,4 +1,4 @@
-import { AS_OF, HMRC_INDIA_FUNDS, HMRC_SOURCE, HMRC_TOTALS } from '@/lib/content/hmrcIndiaFunds'
+import { AS_OF, HMRC_FILE_ROWS, HMRC_INDIA_FUNDS, HMRC_SOURCE, HMRC_TOTALS } from '@/lib/content/hmrcIndiaFunds'
 import { TapTable } from '@/components/shared/TapTable'
 
 /**
@@ -13,7 +13,7 @@ export function HmrcFundTable() {
         Which Indian funds are on the list right now
       </h2>
       <p className="text-[17px] text-ink-soft leading-[1.62]">
-        We parsed HMRC&rsquo;s own published file, all {(124141).toLocaleString('en-IN')} share-class
+        We parsed HMRC&rsquo;s own published file, all {HMRC_FILE_ROWS.toLocaleString('en-IN')} share-class
         rows of it, and pulled out everything India-domiciled or GIFT City. As at{' '}
         <b>{AS_OF}</b> there are <b>{HMRC_TOTALS.parents} parent funds</b> holding reporting fund
         status across <b>{HMRC_TOTALS.classes} share classes</b>. {HMRC_TOTALS.gift} of those parents
