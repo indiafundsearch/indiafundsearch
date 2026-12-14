@@ -4,7 +4,7 @@ import { CORRIDORS } from '@/lib/content/corridors'
 import { NRI_SPOKES } from '@/lib/content/hubs'
 import { HubSpokes } from '@/components/eeat/HubSpokes'
 import { SHEETS } from '@/lib/constants'
-import { pageMeta, breadcrumbJsonLd } from '@/lib/seo'
+import { pageMeta, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo'
 import { JsonLd } from '@/components/shared/JsonLd'
 import { FadeInOnScroll } from '@/components/shared/FadeInOnScroll'
 import { AuthorByline } from '@/components/eeat/AuthorByline'
@@ -25,10 +25,13 @@ export default function NriHubPage() {
   return (
     <div className="pb-24">
       <JsonLd
-        data={breadcrumbJsonLd([
+        data={[
+          breadcrumbJsonLd([
           { name: 'Home', path: '/' },
           { name: 'NRI Corridors', path: '/nri' },
-        ])}
+        ]),
+          faqJsonLd('/nri', INDIA_COMMON.map((item) => item.qa)),
+        ]}
       />
 
       <section className="mx-auto max-w-[1180px] px-[22px] pt-14 max-sm:pt-9">

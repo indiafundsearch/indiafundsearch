@@ -7,6 +7,7 @@ import { US_TAX_SLUGS } from '@/lib/content/usTax'
 import { UK_TAX_SLUGS } from '@/lib/content/ukTax'
 import { GIFT_CITY_SLUGS } from '@/lib/content/giftCity'
 import { SITE } from '@/lib/constants'
+import { lastModified } from '@/lib/seo'
 
 const STATIC_ROUTES: { path: string; priority: number; changeFrequency: 'weekly' | 'monthly' }[] = [
   { path: '', priority: 1.0, changeFrequency: 'weekly' },
@@ -35,96 +36,64 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: 'weekly'
 ]
 
 /**
- * Real last-modified dates, by content group. Every URL used to carry the build
- * time, which made all 69 entries identical — and a lastmod that is always
- * "now" is one Google learns to ignore. BUMP THE RELEVANT LINE when that
- * content actually changes; leave the rest alone.
+ * Last-modified dates come from git history, one per page, through
+ * lib/content/lastmod.generated.json (see scripts/lastmod.mjs). After changing
+ * content, run `npm run lastmod` and commit the file. A date that never moves,
+ * or one that is always "now", is one Google learns to ignore.
  */
-const UPDATED = {
-  hubs: '2026-11-17', // copy tightened and navigation batch, 17 Nov 2026
-  products: '2026-11-17', // copy tightened and navigation batch, 17 Nov 2026
-  corridors: '2026-11-17', // copy tightened and navigation batch, 17 Nov 2026
-  answers: '2026-11-17', // copy tightened and navigation batch, 17 Nov 2026
-  usTax: '2026-11-17', // copy tightened and navigation batch, 17 Nov 2026
-  ukTax: '2026-11-17', // copy tightened and navigation batch, 17 Nov 2026
-  giftCity: '2026-11-17', // copy tightened and navigation batch, 17 Nov 2026
-  articles: '2026-11-17', // copy tightened and navigation batch, 17 Nov 2026
-  tax: '2026-11-17', // copy tightened and navigation batch, 17 Nov 2026
-  about: '2026-10-23',
-  legal: '2026-09-10',
-} as const
-
-const LASTMOD: Record<string, string> = {
-  '': UPDATED.hubs,
-  '/learn': UPDATED.hubs,
-  '/fit-finder': UPDATED.legal,
-  '/tax': UPDATED.tax,
-  '/gift-city': UPDATED.giftCity,
-  '/contact': UPDATED.about,
-  '/nri': UPDATED.corridors,
-  '/learn/what-is-pms': UPDATED.articles,
-  '/learn/what-is-aif': UPDATED.articles,
-  '/learn/pms-vs-aif': UPDATED.articles,
-  '/privacy': '2026-11-12', // analytics paragraph added
-  '/disclosures': UPDATED.legal,
-  '/us-tax': UPDATED.usTax,
-  '/uk-tax': UPDATED.ukTax,
-  '/about': UPDATED.about,
-  '/learn/us-nri-pfic': UPDATED.tax,
-}
+const FALLBACK = '2026-09-10'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = SITE.url
-  const d = (iso: string) => new Date(`${iso}T00:00:00.000Z`)
+  const d = (path: string) => new Date(`${lastModified(path) ?? FALLBACK}T00:00:00.000Z`)
 
   return [
     ...STATIC_ROUTES.map((entry) => ({
       url: `${siteUrl}${entry.path}`,
-      lastModified: d(LASTMOD[entry.path] ?? UPDATED.legal),
+      lastModified: d(entry.path),
       changeFrequency: entry.changeFrequency,
       priority: entry.priority,
     })),
     ...PRODUCTS.map((p) => ({
       url: `${siteUrl}/learn/${p.slug}`,
-      lastModified: d(UPDATED.products),
+      lastModified: d(`/learn/${p.slug}`),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
     ...CORRIDORS.map((c) => ({
       url: `${siteUrl}/nri/${c.slug}`,
-      lastModified: d(UPDATED.corridors),
+      lastModified: d(`/nri/${c.slug}`),
       changeFrequency: 'monthly' as const,
       priority: 0.9,
     })),
     // Long-tail answer pages — one question each.
     ...AUTHORS.map((a) => ({
       url: `${siteUrl}/about/${a.slug}`,
-      lastModified: d(UPDATED.about),
+      lastModified: d(`/about/${a.slug}`),
       changeFrequency: 'monthly' as const,
       priority: 0.5,
     })),
     ...US_TAX_SLUGS.map((slug) => ({
       url: `${siteUrl}/us-tax/${slug}`,
-      lastModified: d(UPDATED.usTax),
+      lastModified: d(`/us-tax/${slug}`),
       changeFrequency: 'monthly' as const,
       priority: 0.9,
     })),
     ...GIFT_CITY_SLUGS.map((slug) => ({
       url: `${siteUrl}/gift-city/${slug}`,
-      lastModified: d(UPDATED.giftCity),
+      lastModified: d(`/gift-city/${slug}`),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
     ...UK_TAX_SLUGS.map((slug) => ({
       url: `${siteUrl}/uk-tax/${slug}`,
-      lastModified: d(UPDATED.ukTax),
+      lastModified: d(`/uk-tax/${slug}`),
       changeFrequency: 'monthly' as const,
       priority: 0.9,
     })),
     ...ANSWER_SLUGS.map((slug) => ({
       url: `${siteUrl}/learn/${slug}`,
-      // The HMRC page moves with the monthly extract, not with the other answers.
-      lastModified: d(slug === 'hmrc-reporting-fund-status-india' ? UPDATED.ukTax : UPDATED.answers),
+      lastModified: d(`/learn/${slug}`),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),

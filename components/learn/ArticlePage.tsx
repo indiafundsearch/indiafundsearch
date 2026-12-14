@@ -4,7 +4,7 @@ import { extraLinks } from '@/lib/content/crossLinks'
 import { GuideToc, type TocSection } from '@/components/nri/GuideToc'
 import type { Article } from '@/lib/content/types'
 import { guideBySlug, guideReadingTime } from '@/lib/content/guides'
-import { articleJsonLd, breadcrumbJsonLd } from '@/lib/seo'
+import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo'
 import { JsonLd } from '@/components/shared/JsonLd'
 import { AuthorByline } from '@/components/eeat/AuthorByline'
 import { DisclosureLine } from '@/components/shared/DisclosureLine'
@@ -46,6 +46,7 @@ export function ArticlePage({ article }: { article: Article }) {
             { name: 'Learn', path: '/learn' },
             { name: article.title, path },
           ]),
+          faqJsonLd(path, article.faqs),
         ]}
       />
 

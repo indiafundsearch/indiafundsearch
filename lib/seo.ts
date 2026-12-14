@@ -1,6 +1,17 @@
 import type { Metadata } from 'next'
 import { CONTACT, SITE } from './constants'
 import { ARN_IS_PLACEHOLDER, PRIMARY_AUTHOR } from './content/authors'
+import LASTMOD from './content/lastmod.generated.json'
+
+/**
+ * The date a page last changed, from git history (see scripts/lastmod.mjs).
+ * Feeds the sitemap's lastmod and the Article schema's dateModified, so the
+ * two can never disagree. Undefined for a path the generator did not cover.
+ */
+export function lastModified(path: string): string | undefined {
+  const key = path === '/' ? '' : path
+  return (LASTMOD as Record<string, string>)[key]
+}
 
 /** Named author + publisher for E-E-A-T (P3-26). */
 export const AUTHOR = {
@@ -134,12 +145,10 @@ export function pageMeta({
 // Public URL changed to /in/yashjhaveriwealth in September 2026; the old slug redirects.
 const PERSON_PROFILES = ['https://www.linkedin.com/in/yashjhaveriwealth/']
 
-/** The company LinkedIn page. Verified 2026-08-05, when its title still carried
- *  the company's earlier name; that title is edited on LinkedIn, not here. */
-const ORG_PROFILES = [
-  'https://www.linkedin.com/company/beyond-jsl/',
-  ...PERSON_PROFILES,
-]
+// Organization carries no sameAs for now (December 2026). The company
+// LinkedIn page still shows the company's earlier name; linking the two would
+// tell Google they are one entity while the names disagree. Restore it once
+// that page is renamed: https://www.linkedin.com/company/beyond-jsl/
 
 export function organizationJsonLd() {
   return {
@@ -177,7 +186,6 @@ export function organizationJsonLd() {
       'NRI investing in India',
     ],
     founder: { '@type': 'Person', '@id': `${SITE.url}/#person` },
-    sameAs: ORG_PROFILES,
   }
 }
 
@@ -240,6 +248,8 @@ export function articleJsonLd(input: {
   datePublished?: string
   dateModified?: string
 }) {
+  // The later of the date a page declares and the date git records for it.
+  const modified = [input.dateModified, lastModified(input.path)].filter(Boolean).sort().at(-1)
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -258,7 +268,60 @@ export function articleJsonLd(input: {
       logo: { '@type': 'ImageObject', url: `${SITE.url}/og` },
     },
     ...(input.datePublished ? { datePublished: input.datePublished } : {}),
-    ...(input.dateModified ? { dateModified: input.dateModified } : {}),
+    ...(modified ? { dateModified: modified } : {}),
+  }
+}
+
+/** The site itself, declared once on the home page. No SearchAction: the site
+ *  has no search box, and claiming one would be false markup. */
+export function webSiteJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE.url}/#website`,
+    name: SITE.name,
+    alternateName: `${SITE.name} · ${SITE.initiative}`,
+    url: SITE.url,
+    description: SITE.description,
+    inLanguage: 'en-IN',
+    publisher: { '@type': 'Organization', '@id': `${SITE.url}/#organization` },
+  }
+}
+
+const plainText = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&rsquo;|&lsquo;/g, "'")
+    .replace(/&ldquo;|&rdquo;/g, '"')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+
+/**
+ * FAQPage, built only from questions and answers that are printed on the page.
+ * Restored in December 2026 on the owner's instruction. Google no longer shows
+ * FAQ rich results (ended 7 May 2026), so this earns no special search
+ * listing; it is here as plain machine-readable Q&A. Returns null when there
+ * is nothing to mark up, so a page never carries an empty FAQPage.
+ */
+export function faqJsonLd(path: string, items: { q: string; a: string | string[] }[] | undefined) {
+  const entities = (items ?? [])
+    .map((item) => ({
+      q: plainText(item.q),
+      a: plainText(Array.isArray(item.a) ? item.a.join(' ') : item.a),
+    }))
+    .filter((item) => item.q && item.a)
+  if (entities.length === 0) return null
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${SITE.url}${path}#faq`,
+    mainEntity: entities.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
   }
 }
 
@@ -279,6 +342,3 @@ export function breadcrumbJsonLd(trail: { name: string; path: string }[]) {
   }
 }
 
-// No FAQPage builder. Google stopped showing FAQ rich results on 7 May 2026
-// and removed the documentation on 15 June 2026, so the markup was stripped
-// site-wide in November 2026. FAQ sections remain as visible content.

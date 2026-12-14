@@ -4,7 +4,8 @@ import { SpectrumExplorer } from '@/components/spectrum/SpectrumExplorer'
 import { FadeInOnScroll } from '@/components/shared/FadeInOnScroll'
 import { ARTICLES, articleHref } from '@/lib/content/articles'
 import { FIT_FINDER, SHEETS, SITE } from '@/lib/constants'
-import { pageMeta } from '@/lib/seo'
+import { pageMeta, webSiteJsonLd } from '@/lib/seo'
+import { JsonLd } from '@/components/shared/JsonLd'
 
 export const metadata: Metadata = pageMeta({
   title: "IndiaFundSearch: Indian Alternative Investments Mapped",
@@ -20,6 +21,7 @@ export default function HomePage() {
 
   return (
     <div className="pb-4">
+      <JsonLd data={webSiteJsonLd()} />
       {/* ============ HERO / SHEET 01 ============ */}
       <section className="mx-auto max-w-[1180px] px-[22px] pt-14 pb-20 max-sm:pt-9">
         <div className="mb-10">

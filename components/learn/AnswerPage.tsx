@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { GuideToc, type TocSection } from '@/components/nri/GuideToc'
 import type { Answer } from '@/lib/content/answers'
 import { FIT_FINDER, SHEETS } from '@/lib/constants'
-import { articleJsonLd, breadcrumbJsonLd } from '@/lib/seo'
+import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo'
 import { JsonLd } from '@/components/shared/JsonLd'
 import { AuthorByline } from '@/components/eeat/AuthorByline'
 import { Sources } from '@/components/eeat/Sources'
@@ -80,6 +80,7 @@ export function AnswerPage({
             { name: hubLabel.replace(/^Sheet \d+ — /, ''), path: hubHref },
             { name: answer.question, path },
           ]),
+          faqJsonLd(path, answer.faqs),
         ]}
       />
 

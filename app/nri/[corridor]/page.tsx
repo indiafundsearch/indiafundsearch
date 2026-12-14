@@ -6,7 +6,7 @@ import { INDIA_COMMON } from '@/lib/content/corridorsShared'
 import { extraLinks } from '@/lib/content/crossLinks'
 import type { Corridor, CorridorTable } from '@/lib/content/types'
 import { DISCLOSURE, SHEETS, whatsappHref } from '@/lib/constants'
-import { pageMeta, articleJsonLd, breadcrumbJsonLd } from '@/lib/seo'
+import { pageMeta, articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo'
 import { JsonLd } from '@/components/shared/JsonLd'
 import { AuthorByline } from '@/components/eeat/AuthorByline'
 import { Sources } from '@/components/eeat/Sources'
@@ -103,9 +103,8 @@ export default async function CorridorPage({ params }: PageProps) {
             { name: 'NRI Corridors', path: '/nri' },
             { name: c.label, path: `/nri/${c.slug}` },
           ]),
-          // No FAQPage node. Google stopped showing FAQ rich results on 7 May
-          // 2026 and removed the documentation on 15 June 2026, so the markup
-          // earns nothing there. The questions stay as visible headings.
+          // The guide's own questions and answers, exactly as printed below.
+          faqJsonLd(`/nri/${c.slug}`, c.qas),
         ]}
       />
 
