@@ -319,7 +319,7 @@ export const CORRIDORS_GULF: Corridor[] = [
     label: "Oman",
     hreflang: "en-OM",
     marketNote: "If you live and work in Oman",
-    title: "Investing in India from Oman: mutual funds, shares and the 2028 change",
+    title: "Tax for NRIs in Oman: Indian mutual funds, shares and the 2028 change",
     hook: "Oman is the one Gulf state with a personal income tax already on the calendar.",
     capsule:
       "An Oman-resident NRI is taxed by India on gains from Indian shares. The India–Oman agreement leaves gains on other property to the country of residence, the basis for the mutual fund argument, untested under this treaty. Oman's Personal Income Tax Law starts in 2028, at 5% on individuals with income above OMR 42,000.",
@@ -458,7 +458,7 @@ export const CORRIDORS_GULF: Corridor[] = [
       CHECK_RECORDS,
       CHECK_STATUS,
     ],
-    metaTitle: "Mutual Funds for NRIs in Oman: Tax and the 2028 Change",
+    metaTitle: "Tax for NRIs in Oman: Mutual Funds and the 2028 Change",
     metaDescription:
       "How India taxes an Oman-resident NRI's shares and mutual funds, what the India–Oman treaty says, and what Oman's 5% personal income tax means from 2028.",
     related: [

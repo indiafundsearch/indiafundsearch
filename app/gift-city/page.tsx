@@ -24,7 +24,7 @@ const ROUTES = [
     who: 'For NRIs, OCIs & foreign investors',
     bullets: [
       ['Invest in US dollars', 'no NRE/NRO bank account needed'],
-      ['Full repatriation', 'capital and gains move freely, no FEMA friction'],
+      ['Generally repatriable under FEMA rules', 'capital and gains can be sent back abroad'],
       ['In most cases, no Indian tax filing', 'most IFSC funds handle tax at the fund level'],
       ['Indian strategies, offshore wrapper', 'concentrated equity, market-neutral, private credit'],
       ['One relationship', 'dollar statements, single point of contact'],

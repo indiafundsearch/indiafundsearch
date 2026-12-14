@@ -4,6 +4,10 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { whatsappHref } from '@/lib/constants'
 import { TrackedContactLink } from '@/components/analytics/TrackedContactLink'
+import { BookCallButton } from '@/components/shared/BookCallButton'
+
+/** Hubs where a call can be booked from this block, on the owner's word. */
+const BOOKING_ON = ['/gift-city']
 
 /**
  * Hub pages that used to end without any route to the Fit Finder or the desk.
@@ -43,6 +47,7 @@ export function NextStep() {
           >
             Talk to the desk
           </TrackedContactLink>
+          {BOOKING_ON.includes(pathname) && <BookCallButton placement="next_step" variant="outline" />}
         </div>
       </div>
     </section>

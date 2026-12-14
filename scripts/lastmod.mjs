@@ -30,8 +30,22 @@ if (git('rev-parse', '--is-shallow-repository') === 'true') {
 
 const later = (...dates) => dates.filter(Boolean).sort().at(-1)
 
+/**
+ * Commits that edited page files without changing what a reader sees
+ * (structured data, refactors). Add a commit here when it would otherwise
+ * move a page's date for no visible reason.
+ */
+const NOT_CONTENT = [
+  'a7ed1e8', // December 2026: sitemap dates and schema only
+]
+const counts = (hash) => !NOT_CONTENT.some((prefix) => hash.startsWith(prefix))
+
 /** Last commit date (YYYY-MM-DD) touching any of these files or folders. */
-const fileDate = (...paths) => git('log', '-1', '--format=%cs', '--', ...paths) || undefined
+const fileDate = (...paths) =>
+  git('log', '--format=%H %cs', '--', ...paths)
+    .split('\n')
+    .map((line) => line.split(' '))
+    .find(([hash]) => hash && counts(hash))?.[1]
 
 /** Last commit date touching lines start..end of a file. */
 const rangeDate = (file, start, end) =>

@@ -6,6 +6,7 @@ import { ARTICLES, articleHref } from '@/lib/content/articles'
 import { FIT_FINDER, SHEETS, SITE } from '@/lib/constants'
 import { pageMeta, webSiteJsonLd } from '@/lib/seo'
 import { JsonLd } from '@/components/shared/JsonLd'
+import { BookCallButton } from '@/components/shared/BookCallButton'
 
 export const metadata: Metadata = pageMeta({
   title: "IndiaFundSearch: Indian Alternative Investments Mapped",
@@ -180,6 +181,7 @@ export default function HomePage() {
           >
             Run the Fit Finder →
           </Link>
+          <BookCallButton placement="home" variant="outline" className="mt-3 sm:mt-7 sm:ml-3 align-top" />
           <p className="font-mono text-[12px] tracking-[0.08em] uppercase text-slate mt-4">
             No login · Results on screen · {FIT_FINDER.durationShort}
           </p>
