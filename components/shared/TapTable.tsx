@@ -20,6 +20,9 @@ interface TapTableProps {
   minWidth?: string
   /** Start with the first row open on phones. */
   openFirst?: boolean
+  /** Start with every row open on phones. For short two-column tables, where
+   *  hiding the one value behind a tap would only add a step. */
+  openAll?: boolean
 }
 
 /**
@@ -36,9 +39,10 @@ export function TapTable({
   cellClass,
   minWidth = 'md:min-w-[820px]',
   openFirst = false,
+  openAll = false,
 }: TapTableProps) {
   const [open, setOpen] = useState<ReadonlySet<string>>(
-    () => new Set(openFirst && rows[0] ? [rows[0].key] : []),
+    () => new Set(openAll ? rows.map((row) => row.key) : openFirst && rows[0] ? [rows[0].key] : []),
   )
 
   const toggle = (key: string) =>

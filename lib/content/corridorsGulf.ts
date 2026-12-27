@@ -681,7 +681,7 @@ export const CORRIDORS_GULF_NO_TEXT: Corridor[] = [
     label: "Kuwait",
     hreflang: "en-KW",
     marketNote: "If you live and work in Kuwait",
-    title: "Investing in India from Kuwait: mutual funds, shares and Indian tax",
+    title: "NRI investment from Kuwait: Indian mutual funds, shares and tax",
     hook: "Kuwait has its own tax treaty with India. A UAE answer is not a Kuwait answer.",
     capsule:
       "A Kuwait-resident NRI is taxed by India on gains and dividends from Indian shares and mutual funds, with tax deducted at source. India and Kuwait have a tax agreement signed on 15 June 2006, amended by a 2017 protocol. Whether it lowers your Indian tax depends on its own wording, not on UAE treaty rulings.",
@@ -762,7 +762,7 @@ export const CORRIDORS_GULF_NO_TEXT: Corridor[] = [
       CHECK_RECORDS,
       CHECK_STATUS,
     ],
-    metaTitle: "NRI Investing from Kuwait: Indian Mutual Funds and Tax",
+    metaTitle: "NRI Investment from Kuwait: Indian Mutual Funds and Tax",
     metaDescription:
       "What India taxes when a Kuwait-resident NRI sells shares or mutual funds, what is confirmed about the India–Kuwait treaty, and what to ask an adviser.",
     related: [

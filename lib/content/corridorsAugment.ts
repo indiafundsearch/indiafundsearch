@@ -97,7 +97,7 @@ const UK = {
     url: "https://www.gov.uk/government/speeches/budget-2026-speech",
   },
   list: {
-    label: "HMRC — approved offshore reporting funds (updated 4 November 2026)",
+    label: "HMRC — approved offshore reporting funds (updated 7 December 2026)",
     url: "https://www.gov.uk/government/publications/approved-offshore-reporting-funds",
   },
   crs: {
@@ -280,7 +280,7 @@ export const AUGMENT: Record<string, CorridorAugment> = {
           [
             "A check of HMRC's reporting funds list",
             "Anyone holding or buying an Indian fund",
-            "Not a filing, but it decides the tax. Check the exact share class and its dates. List last updated 4 November 2026",
+            "Not a filing, but it decides the tax. Check the exact share class and its dates. List last updated 7 December 2026",
             "GOV.UK",
           ],
           [

@@ -57,6 +57,13 @@ export default function UsTaxHub() {
               { label: 'What is Form 8802?', href: '/us-tax/form-8802', note: 'Asking the IRS to certify your US residency' },
               { label: 'US tax residency certificate', href: '/us-tax/us-tax-residency-certificate', note: 'Form 6166, and what India does with it' },
               { label: 'Form 10F, now Form 41', href: '/learn/form-10f-for-nri', note: 'The Indian side, filed online without a PAN' },
+              { label: 'India–US tax treaty', href: '/tax-treaty/india-us', note: 'What it caps, and what it leaves alone' },
+            ],
+          },
+          {
+            heading: 'Reporting your Indian accounts',
+            links: [
+              { label: 'FBAR for Indian accounts', href: '/us-tax/fbar-for-indian-accounts', note: 'NRE, NRO, demat and fund holdings, and the $10,000 test' },
             ],
           },
           {

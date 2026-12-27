@@ -6,6 +6,7 @@ import { AUTHORS } from '@/lib/content/authors'
 import { US_TAX_SLUGS } from '@/lib/content/usTax'
 import { UK_TAX_SLUGS } from '@/lib/content/ukTax'
 import { GIFT_CITY_SLUGS } from '@/lib/content/giftCity'
+import { TAX_TREATY_SLUGS } from '@/lib/content/taxTreaty'
 import { SITE } from '@/lib/constants'
 import { lastModified } from '@/lib/seo'
 
@@ -78,6 +79,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: d(`/us-tax/${slug}`),
       changeFrequency: 'monthly' as const,
       priority: 0.9,
+    })),
+    ...TAX_TREATY_SLUGS.map((slug) => ({
+      url: `${siteUrl}/tax-treaty/${slug}`,
+      lastModified: d(`/tax-treaty/${slug}`),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
     })),
     ...GIFT_CITY_SLUGS.map((slug) => ({
       url: `${siteUrl}/gift-city/${slug}`,

@@ -53,6 +53,12 @@ export default function NriHubPage() {
           unsettled, or we could not read the source ourselves, we say so.
         </p>
         <AuthorByline className="mt-6" reviewed="November 2026" regulatoryAsAt="November 2026" />
+        <p className="font-sans text-[15.5px] text-ink-soft mt-5">
+          Most read:{' '}
+          <Link href="/nri/uk" className="text-bronze border-b border-bronze-soft hover:text-ink">
+            NRI investment in India from UK
+          </Link>
+        </p>
       </section>
 
       <section className="mx-auto max-w-[1180px] px-[22px] mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">

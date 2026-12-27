@@ -7,7 +7,7 @@ import { pageMeta } from '@/lib/seo'
 export const metadata: Metadata = pageMeta({
   title: "What Is an AIF? Alternative Investment Funds India",
   description:
-    "How AIFs work in India: the ₹1 crore minimum, Categories I, II and III, what each can invest in, liquidity, and the tax split between the categories.",
+    "AIF stands for Alternative Investment Fund. How AIFs work in India: the ₹1 crore minimum, Categories I, II and III, liquidity and the tax split.",
   path: '/learn/what-is-aif',
   ogTitle: 'What is an AIF?',
 })

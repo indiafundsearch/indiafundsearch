@@ -6,7 +6,7 @@ import { Disclosure } from '@/components/shared/Disclosure'
 import { TAX_SPOKES } from '@/lib/content/hubs'
 import { HubSpokes } from '@/components/eeat/HubSpokes'
 import { SHEETS } from '@/lib/constants'
-import { pageMeta, breadcrumbJsonLd } from '@/lib/seo'
+import { pageMeta, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo'
 
 export const metadata: Metadata = pageMeta({
   title: "PMS, AIF and SIF Taxation in India: FY 2026-27",
@@ -83,6 +83,31 @@ export default function TaxPage() {
         </ul>
       </div>
 
+      {/* Debt and credit AIFs. Added December 2026. CA CHECK: every line. It
+          restates the schedule above; it adds no rate. */}
+      <div id="debt-credit-aif" className="scroll-mt-28 bg-white-warm border border-line border-l-4 border-l-teal px-6 py-5 mt-[22px] text-[15px] text-ink-soft max-w-[860px]">
+        <div className="font-mono text-[12px] tracking-[0.2em] uppercase text-teal mb-2">
+          How debt and credit AIFs are taxed
+        </div>
+        <p>
+          Most private credit and debt AIFs are <b>Category II</b>, which is pass-through: the
+          income is taxed in your hands, not the fund&rsquo;s. <b>Interest is taxed at your slab
+          rate</b>, and the fund deducts tax before it pays you. Gains follow the underlying asset.
+        </p>
+        <p className="mt-2">
+          A debt strategy run as <b>Category III</b> is different: tax is typically settled inside
+          the fund. See{' '}
+          <Link href="/learn/aif-categories-explained#how-is-a-category-iii-aif-taxed" className="text-bronze border-b border-bronze-soft hover:text-ink">
+            how a Category III AIF is taxed
+          </Link>
+          .
+        </p>
+        <p className="mt-2 font-serif italic text-[13.5px] text-slate">
+          The treatment depends on the scheme. Confirm it against the fund documents with your
+          Chartered Accountant.
+        </p>
+      </div>
+
       {/* P1-7 — dedicated Promoters note */}
       <div className="bg-white-warm border border-line border-l-4 border-l-bronze px-6 py-5 mt-[22px] text-[15px] text-ink-soft max-w-[860px]">
         <div className="font-mono text-[12px] tracking-[0.2em] uppercase text-bronze mb-2">
@@ -146,7 +171,7 @@ export default function TaxPage() {
         before any transaction. Please verify with your Chartered Accountant.
       </div>
 
-      {/* FAQ — visible only. FAQPage markup was removed in November 2026. */}
+      {/* FAQ. The FAQPage markup below is built from these same questions. */}
       <div className="mt-16">
         <div className="dim mb-8"><span>Frequently asked</span></div>
         <div className="grid gap-3 max-w-[820px]">
@@ -174,6 +199,7 @@ export default function TaxPage() {
             { name: 'Home', path: '/' },
             { name: 'Taxation', path: '/tax' },
           ]),
+          faqJsonLd('/tax', TAX_FAQ),
         ]}
       />
     </div>

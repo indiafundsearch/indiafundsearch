@@ -5,7 +5,7 @@ import { articleBySlug } from '@/lib/content/articles'
 import { pageMeta } from '@/lib/seo'
 
 export const metadata: Metadata = pageMeta({
-  title: "PMS vs AIF: Ownership, Tax and Liquidity Compared",
+  title: "Difference Between PMS and AIF: Ownership, Tax, Liquidity",
   description:
     "Direct ownership against pooled units, ₹50 lakh against ₹1 crore, and the tax difference that decides it. Which structure does which job, and when.",
   path: '/learn/pms-vs-aif',

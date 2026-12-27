@@ -233,12 +233,14 @@ body {
   margin: 20px 0;
   max-width: 860px;
 }
-.article-body table {
+/* Scoped to .tablewrap so these do not restyle the tap-to-open tables that
+   answer pages render inside .article-body. */
+.article-body .tablewrap table {
   width: 100%;
   border-collapse: collapse;
   min-width: 560px;
 }
-.article-body thead th {
+.article-body .tablewrap thead th {
   background: var(--color-ink);
   color: var(--color-white-warm);
   font-family: var(--font-mono);
@@ -249,17 +251,17 @@ body {
   padding: 10px 14px;
   font-weight: 500;
 }
-.article-body tbody td {
+.article-body .tablewrap tbody td {
   border-top: 1px solid var(--color-line-soft);
   padding: 11px 14px;
   font-size: 15px;
   color: var(--color-ink-soft);
   vertical-align: top;
 }
-.article-body tbody tr:nth-child(even) td {
+.article-body .tablewrap tbody tr:nth-child(even) td {
   background: var(--color-paper);
 }
-.article-body tbody td:first-child {
+.article-body .tablewrap tbody td:first-child {
   font-family: var(--font-sans);
   font-weight: 600;
   color: var(--color-ink);

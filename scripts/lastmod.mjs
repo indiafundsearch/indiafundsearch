@@ -12,8 +12,8 @@
  *
  * HOW A PAGE'S DATE IS FOUND
  * Most pages are one entry in a shared content file. For those, the date is the
- * last commit that touched that entry's own lines (git log -L), so editing one
- * answer does not move the date on its neighbours. Pages with their own
+ * newest line in that entry's own block (git blame), so editing one answer
+ * does not move the date on its neighbours. Pages with their own
  * page.tsx use the last commit to that file and the files listed beside it.
  * Site-wide chrome (header, footer, styles) is deliberately not counted: a
  * footer tweak is not a change to seventy-seven pages.
@@ -47,9 +47,23 @@ const fileDate = (...paths) =>
     .map((line) => line.split(' '))
     .find(([hash]) => hash && counts(hash))?.[1]
 
-/** Last commit date touching lines start..end of a file. */
-const rangeDate = (file, start, end) =>
-  git('log', '-1', '--no-patch', '--format=%cs', `-L${start},${end}:${file}`).split('\n')[0] || undefined
+/**
+ * The newest line in lines start..end of a file: the date of the last commit
+ * that added or changed text there. git blame, not `git log -L`, because -L
+ * also counts an entry inserted next to the range, which moved the date of
+ * the neighbouring page. The trade-off: a change that only deletes lines is
+ * not seen.
+ */
+function rangeDate(file, start, end) {
+  const out = git('blame', '--line-porcelain', `-L${start},${end}`, '--', file)
+  let newest
+  for (const line of out.split('\n')) {
+    if (!line.startsWith('committer-time ')) continue
+    const date = new Date(Number(line.slice(15)) * 1000).toISOString().slice(0, 10)
+    if (!newest || date > newest) newest = date
+  }
+  return newest
+}
 
 /** Each entry in a content file: slug plus the lines it occupies. */
 function entries(file, pattern) {
@@ -59,14 +73,22 @@ function entries(file, pattern) {
     const m = line.match(pattern)
     if (m) starts.push({ slug: m[1], line: i + 1 })
   })
-  return starts.map((s, i) => {
-    const next = starts[i + 1]?.line ?? lines.length + 1
-    // Stop at the end of the array if that comes first.
-    let end = next - 1
-    for (let n = s.line; n < next - 1; n += 1) {
-      if (/^[\]`]?\]?\s*$/.test(lines[n]) && /^\]/.test(lines[n])) { end = n; break }
+  // An entry runs from its opening brace to its closing line. The slug is not
+  // always the first line of the entry, and the comment above the next entry
+  // belongs to that next entry, so neither end is taken from the slug lines.
+  const opens = (line) => /^ {2}\{\s*$/.test(line)
+  const closes = (line) => /^ {2}\},?\s*$/.test(line) || /^`,\s*$/.test(line)
+  return starts.map((s) => {
+    let start = s.line
+    for (let n = s.line - 1; n >= 0; n -= 1) {
+      if (opens(lines[n])) { start = n + 1; break }
+      if (closes(lines[n])) break
     }
-    return { slug: s.slug, start: s.line, end }
+    let end = lines.length
+    for (let n = s.line - 1; n < lines.length; n += 1) {
+      if (closes(lines[n])) { end = n + 1; break }
+    }
+    return { slug: s.slug, start, end }
   })
 }
 
@@ -84,6 +106,7 @@ const GROUPS = [
   ['lib/content/usTax.ts', '/us-tax', SLUG],
   ['lib/content/ukTax.ts', '/uk-tax', SLUG],
   ['lib/content/giftCity.ts', '/gift-city', SLUG],
+  ['lib/content/taxTreaty.ts', '/tax-treaty', SLUG],
   ['lib/content/corridors.ts', '/nri', SLUG],
   ['lib/content/corridorsAsiaCanada.ts', '/nri', SLUG],
   ['lib/content/corridorsGulf.ts', '/nri', SLUG],
@@ -92,8 +115,24 @@ for (const [file, prefix, pattern] of GROUPS) {
   for (const e of entries(file, pattern)) add(`${prefix}/${e.slug}`, rangeDate(file, e.start, e.end))
 }
 
-// The three original country guides also take content from the augment file.
-for (const slug of ['us', 'uae', 'uk']) add(`/nri/${slug}`, fileDate('lib/content/corridorsAugment.ts'))
+// The three original country guides also take content from the augment file:
+// a source list near the top (const US / UK / UAE) and an entry in AUGMENT.
+{
+  const file = 'lib/content/corridorsAugment.ts'
+  const lines = readFileSync(file, 'utf8').split('\n')
+  const at = (pattern) => lines.findIndex((l) => pattern.test(l)) + 1
+  const blocks = [
+    ['us', at(/^const US = \{/), at(/^const UK = \{/) - 1],
+    ['uk', at(/^const UK = \{/), at(/^const UAE = \{/) - 1],
+    ['uae', at(/^const UAE = \{/), at(/^export const AUGMENT/) - 1],
+    ['us', at(/^  us: \{/), at(/^  uk: \{/) - 1],
+    ['uk', at(/^  uk: \{/), at(/^  uae: \{/) - 1],
+    ['uae', at(/^  uae: \{/), lines.length],
+  ]
+  for (const [slug, start, end] of blocks) {
+    if (start > 0 && end >= start) add(`/nri/${slug}`, rangeDate(file, start, end))
+  }
+}
 
 // The HMRC list page moves with the monthly extract and its own table.
 add(

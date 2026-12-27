@@ -37,7 +37,7 @@ const SEBI_AIF =
 export const GUIDE_HTML: Record<string, string> = {
   // ───────────────────────────────────────────────────────────── what-is-pms
   'what-is-pms': `
-<p class="lead">PMS stands for Portfolio Management Service. A mutual fund is a restaurant. A PMS is a personal chef.</p>
+<p class="lead">What is PMS? PMS stands for Portfolio Management Service: a SEBI-registered manager buys and sells shares in your own demat account. A mutual fund is a restaurant. A PMS is a personal chef.</p>
 
 <h2>What is a PMS?</h2>
 <p>A managed account. A SEBI-registered manager buys and sells shares <b>directly in your own demat account</b>. You hold the shares in your name, not units of a pool.</p>
@@ -105,20 +105,6 @@ export const GUIDE_HTML: Record<string, string> = {
 <li><b>Hard to compare.</b> There is no single daily NAV, and houses present records differently.</li>
 <li><b>Exit means selling.</b> At whatever price the market offers that week.</li>
 </ul>
-
-<h2>Questions people ask</h2>
-<h3>Is ₹50 lakh per PMS, or across all of them?</h3>
-<p>Per manager. Two houses need ₹50 lakh each.</p>
-<h3>Can NRIs invest in a PMS?</h3>
-<p>Yes. The SEBI rules contain no residency condition. Exchange control, your bank accounts and each house's own policy decide it. Where you pay tax changes the answer a lot, so start with your corridor: <a href="/nri/us">United States</a>, <a href="/nri/uae">UAE</a> or <a href="/nri/uk">United Kingdom</a>.</p>
-<h3>Can I control what gets bought?</h3>
-<p>You can always see it, in your demat. Control depends on the mandate. Discretionary means the manager acts without asking you each time.</p>
-<h3>Is a PMS better than a mutual fund?</h3>
-<p>No. It is a different tool: a mutual fund for cheap diversification and daily liquidity, a PMS for concentration and direct ownership at a higher price and minimum. If you cannot say why you want concentration, the mutual fund is the better answer.</p>
-<h3>How fast can I get out?</h3>
-<p>Most equity mandates have no lock-in, and money usually arrives within days of the shares being sold. Some strategies charge an exit load early on. Read the agreement.</p>
-
-<p>Managed account or pooled fund? See <a href="/learn/pms-vs-aif">PMS versus AIF</a>.</p>
 `,
 
   // ───────────────────────────────────────────────────────────── what-is-aif
@@ -129,6 +115,16 @@ export const GUIDE_HTML: Record<string, string> = {
 <p>A privately pooled fund, registered with SEBI, that invests according to a stated plan. You hold <b>units</b>, not the underlying assets.</p>
 <p>An AIF can only raise money by <b>private placement</b>, so it cannot advertise. A scheme is capped at <b>1,000 investors</b>.</p>
 <p><a href="${SEBI_AIF}" target="_blank" rel="noopener noreferrer">Regulation 10(a)</a> says an AIF may raise funds from "any investor whether <b>Indian, foreign or non-resident Indians</b>". No nationality or residency bar.</p>
+
+<h2>How an AIF works</h2>
+<ul class="pts">
+<li><b>1. You are invited, not advertised to.</b> The fund raises money by private placement and gives you its placement memorandum.</li>
+<li><b>2. You commit.</b> At least ₹1 crore, usually as a commitment, not a cheque.</li>
+<li><b>3. The fund calls the money.</b> A closed-ended fund draws it down in tranches as it finds investments.</li>
+<li><b>4. The manager invests to the stated plan.</b> You hold units and receive a NAV and periodic reports, not the assets themselves.</li>
+<li><b>5. Money comes back as investments exit.</b> In a closed-ended fund that takes years. An open-ended Category III fund offers exit windows.</li>
+<li><b>6. Tax follows the category.</b> Categories I and II pass income through to you. Category III generally settles tax inside the fund.</li>
+</ul>
 
 <h2>What are the three categories?</h2>
 <div class="tablewrap">
@@ -145,7 +141,7 @@ export const GUIDE_HTML: Record<string, string> = {
 
 <h2>What does it cost to get in?</h2>
 <p>The minimum is <b>₹1 crore</b> (<a href="${SEBI_AIF}" target="_blank" rel="noopener noreferrer">Regulation 10(c)</a>). Staff and directors of the fund can come in at ₹25 lakh. Accredited investors have no minimum.</p>
-<p>Usually that ₹1 crore is a <b>promise, not a cheque</b>. Closed-ended funds draw it down over years, as deals appear.</p>
+<p>Usually that ₹1 crore is a <b>promise, not a cheque</b>. Closed-ended funds draw it down over years, as deals appear. See <a href="/learn/aif-minimum-investment">the AIF minimum investment</a> for who is exempt.</p>
 <p>Fees are a management fee, often around 2%, plus <b>carried interest</b>: a share of profits above a hurdle. Check whether the management fee is charged on money committed or money actually invested. In the early years those differ a lot.</p>
 <div class="worked">
 <p><b>Why "20% over a 10% hurdle" can mean two different things.</b></p>
@@ -179,25 +175,11 @@ export const GUIDE_HTML: Record<string, string> = {
 <li><b>Capital calls come on the fund's schedule.</b> Defaulting is expensive.</li>
 <li><b>Interim valuations are estimates.</b> A mark is not a price until something is sold.</li>
 </ul>
-
-<h2>Questions people ask</h2>
-<h3>Do I pay ₹1 crore upfront?</h3>
-<p>Usually not. It is drawn down in tranches. Open-ended Category III funds are more likely to take it at once.</p>
-<h3>Can NRIs invest in an AIF?</h3>
-<p>Yes. The rules expressly allow Indian, foreign and non-resident investors. The work is the exchange-control route, which decides whether your money and gains can go back out, and your own country's tax rules. Start with <a href="/nri/us">the US</a>, <a href="/nri/uae">the UAE</a> or <a href="/nri/uk">the UK</a>.</p>
-<h3>What is the difference between Category II and III?</h3>
-<p>Category II holds things: private companies, loans, property credit. Category III trades strategies, often listed, and may borrow. They are also taxed differently.</p>
-<h3>Are angel funds still ₹25 lakh?</h3>
-<p>No. Since September 2025 they raise only from accredited investors, and no minimum applies.</p>
-<h3>Is an AIF riskier than a PMS?</h3>
-<p>Different, not simply more. A PMS carries market risk in shares you can sell any day. An AIF often carries illiquidity risk in assets you cannot sell for years. Which is riskier depends on whether you need the money.</p>
-
-<p>See <a href="/learn/pms-vs-aif">PMS versus AIF</a> side by side.</p>
 `,
 
   // ──────────────────────────────────────────────────────────── pms-vs-aif
   'pms-vs-aif': `
-<p class="lead">One puts shares in your name. The other puts your money in a pool.</p>
+<p class="lead">The difference between PMS and AIF: one puts shares in your name, the other puts your money in a pool.</p>
 
 <h2>The one-line difference</h2>
 <p>In a <b>PMS</b>, a manager buys shares in <b>your own demat account</b>. You own them. In an <b>AIF</b>, you buy <b>units of a fund</b>. The fund owns the assets.</p>
@@ -253,20 +235,6 @@ export const GUIDE_HTML: Record<string, string> = {
 <li><b>Not sure you can leave it alone for five years.</b> That points to a PMS, or to neither yet.</li>
 </ul>
 <p>They are not either/or. Above a few crore, a common shape is a PMS for listed equity plus one or two AIF commitments. Our <a href="/fit-finder">Fit Finder</a> asks seven questions and shortlists across all thirteen structures, including telling you when neither belongs in your portfolio yet.</p>
-
-<h2>Questions people ask</h2>
-<h3>Can I have both?</h3>
-<p>Yes, and above a few crore it is common. They have separate minimums: ₹50 lakh and ₹1 crore.</p>
-<h3>Which has higher fees?</h3>
-<p>Management fees are similar, often around 2%. AIF carried interest, especially with a catch-up clause, can cost far more than a typical PMS performance fee.</p>
-<h3>Can NRIs invest in both?</h3>
-<p>Yes. The AIF rules expressly allow non-residents, and the PMS rules say nothing about residence. The constraints are exchange control, the house's own policy, and your own country's tax. See <a href="/nri/us">the US</a>, <a href="/nri/uae">the UAE</a> and <a href="/nri/uk">the UK</a>.</p>
-<h3>Is an AIF just a PMS with a bigger minimum?</h3>
-<p>No. An AIF can hold things a PMS cannot: unlisted companies, private loans, leveraged positions. If a fund does nothing a managed account could do, the pooled structure adds lock-in without adding access.</p>
-<h3>Which is more transparent?</h3>
-<p>A PMS. The holdings are in your own account. An AIF reports periodically, and private assets are valued by estimate until something sells.</p>
-
-<p>New to either? Start with <a href="/learn/what-is-pms">what a PMS is</a> and <a href="/learn/what-is-aif">what an AIF is</a>.</p>
 `,
 }
 

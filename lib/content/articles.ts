@@ -27,6 +27,10 @@ export const ARTICLES: Article[] = [
           {
                 "q": "How fast can I get out of a PMS?",
                 "a": "Most equity mandates have no lock-in and money usually arrives within days of the shares being sold. Some strategies charge an exit load early on."
+          },
+          {
+                "q": "Can I control what gets bought?",
+                "a": "You can always see it, in your demat. Control depends on the mandate. Discretionary means the manager acts without asking you each time."
           }
     ],
     "title": "What is PMS?",
@@ -58,6 +62,10 @@ export const ARTICLES: Article[] = [
           {
                 "q": "Is an AIF riskier than a PMS?",
                 "a": "Different, not simply more. A PMS carries market risk in shares you can sell any day. An AIF often carries illiquidity risk in assets you cannot sell for years."
+          },
+          {
+                "q": "Are angel funds still ₹25 lakh?",
+                "a": "No. Since September 2025 they raise only from accredited investors, and no minimum applies."
           }
     ],
     "title": "What is AIF?",
@@ -89,6 +97,10 @@ export const ARTICLES: Article[] = [
           {
                 "q": "Which is more transparent?",
                 "a": "A PMS. The holdings sit in your own account. An AIF reports periodically, and private assets are valued by estimate until something sells."
+          },
+          {
+                "q": "Can NRIs invest in both?",
+                "a": "Yes. The AIF rules expressly allow non-residents, and the PMS rules say nothing about residence. The constraints are exchange control, the house's own policy, and your own country's tax. See the US, the UAE and the UK."
           }
     ],
     "title": "PMS vs AIF",

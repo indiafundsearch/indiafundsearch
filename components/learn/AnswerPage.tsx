@@ -3,6 +3,8 @@ import { GuideToc, type TocSection } from '@/components/nri/GuideToc'
 import type { Answer } from '@/lib/content/answers'
 import { FIT_FINDER, SHEETS } from '@/lib/constants'
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo'
+import { TapTable } from '@/components/shared/TapTable'
+import { BookCallBox } from '@/components/shared/BookCallBox'
 import { JsonLd } from '@/components/shared/JsonLd'
 import { AuthorByline } from '@/components/eeat/AuthorByline'
 import { Sources } from '@/components/eeat/Sources'
@@ -14,6 +16,14 @@ import { DisclosureLine } from '@/components/shared/DisclosureLine'
 
 const slugify = (text: string) =>
   text.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60)
+
+/** Answer pages that offer a call, with the sentence shown beside the button. */
+const BOOK_CALL_ON: Record<string, string> = {
+  '/learn/hmrc-reporting-fund-status-india':
+    'Hold an Indian fund from the UK and want to talk the reporting-status question through? Pick a slot with the desk.',
+  '/gift-city/how-to-invest':
+    'Want to talk through the route and the paperwork for your own case? Pick a slot with the desk.',
+}
 
 /** True only on the live site. Preview deployments and local builds are not. */
 const IS_PRODUCTION = process.env.VERCEL_ENV === 'production'
@@ -126,6 +136,17 @@ export function AnswerPage({
             {s.body.map((p) => (
               <p key={p.slice(0, 40)} dangerouslySetInnerHTML={{ __html: p }} />
             ))}
+            {s.table && (
+              <div className="my-5">
+                <TapTable
+                  head={s.table.head}
+                  rows={s.table.rows.map((row, index) => ({ key: `${index}-${row[0]}`, cells: row }))}
+                  minWidth="md:min-w-0"
+                  openFirst
+                  openAll={s.table.head.length <= 2}
+                />
+              </div>
+            )}
             {s.points && (
               <ul className="pts">
                 {s.points.map((pt) => (
@@ -138,6 +159,21 @@ export function AnswerPage({
       </div>
 
       {children}
+
+      {answer.enquiryLabel && (
+        <div className="max-w-[860px] mt-12 border border-line bg-white-warm px-6 py-5 max-sm:px-5 flex flex-wrap items-center gap-3">
+          <Link
+            href="/contact"
+            className="inline-block font-sans text-[14px] font-medium tracking-[0.08em] uppercase px-6 py-3.5 rounded-[3px] border-[1.5px] border-bronze bg-bronze text-white-warm hover:bg-ink hover:border-ink transition-colors"
+          >
+            {answer.enquiryLabel} →
+          </Link>
+        </div>
+      )}
+
+      {BOOK_CALL_ON[path] && (
+        <BookCallBox placement="answer_page" text={BOOK_CALL_ON[path]} className="mt-12" />
+      )}
 
       {answer.faqs && (
         <section className="max-w-[820px] mt-12">
@@ -182,6 +218,10 @@ export function AnswerPage({
           Run the Fit Finder →
         </Link>
       </div>
+
+      {answer.disclaimer && (
+        <p className="font-serif italic text-[14.5px] text-slate mt-8 max-w-[62ch]">{answer.disclaimer}</p>
+      )}
 
       <DisclosureLine />
     </article>

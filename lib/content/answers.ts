@@ -32,6 +32,8 @@ export interface AnswerSection {
   body: string[]
   /** Optional bullet list rendered after the paragraphs. */
   points?: string[]
+  /** Optional comparison table rendered after the paragraphs. Plain text cells. */
+  table?: { head: string[]; rows: string[][] }
   /**
    * True while the section's tax claims await the owner's CA. Such a section
    * shows on preview deployments only and is left out of the production site,
@@ -59,7 +61,15 @@ export interface Answer {
   regulatoryAsAt?: string
   /** Visible FAQ block. */
   faqs?: { q: string; a: string }[]
+  /** Optional enquiry button shown after the sections; links to /contact. */
+  enquiryLabel?: string
+  /** Optional closing line, printed in full at the foot of the page. */
+  disclaimer?: string
 }
+
+/** The closing line the owner requires on every page added from December 2026. */
+export const DISTRIBUTOR_DISCLAIMER =
+  'Beyond – JSL Wealth Private Limited is a distributor of financial products, not a SEBI-registered Investment Adviser. Investments are subject to market risks. This page is education, not investment or tax advice.'
 
 const PUBLISHED = 'August 2026'
 const REVIEWED = 'September 2026'
@@ -239,7 +249,7 @@ export const ANSWERS: Answer[] = [
     slug: 'hmrc-reporting-fund-status-india',
     question: 'Do Indian funds have HMRC reporting fund status?',
     answer:
-      'Some do. As at 4 November 2026, 19 India-domiciled or GIFT City parent funds hold HMRC reporting fund status across 71 share classes. Most Indian funds do not. Without it, your profit on sale is taxed as income at up to 45%, not as a capital gain at 24%.',
+      'Some do. As at 7 December 2026, 19 India-domiciled or GIFT City parent funds hold HMRC reporting fund status across 71 share classes. Most Indian funds do not. Without it, your profit on sale is taxed as income at up to 45%, not as a capital gain at 24%.',
     metaTitle: "HMRC Reporting Fund Status: Indian Funds & UK Tax",
     metaDescription:
       "Which India-domiciled and GIFT City funds hold HMRC reporting fund status, parsed from HMRC's own file and dated, and why status decides 24% or 45%.",
@@ -306,16 +316,16 @@ export const ANSWERS: Answer[] = [
       { label: 'HMRC IFM12220 — definition of an offshore fund', url: 'https://www.gov.uk/hmrc-internal-manuals/investment-funds/ifm12220' },
     ],
     faqs: [
-      { q: "Do any Indian funds hold HMRC reporting fund status?", a: "Yes. As at 4 November 2026, 19 parent funds held it across 71 share classes." },
+      { q: "Do any Indian funds hold HMRC reporting fund status?", a: "Yes. As at 7 December 2026, 19 parent funds held it across 71 share classes." },
       { q: "What happens without reporting status?", a: "Your profit is taxed as income at up to 45%, with no annual exempt amount." },
       { q: "Is status per fund or per share class?", a: "Per share class, and from a stated date." },
       { q: "Can a fund lose reporting status?", a: "Yes. One GIFT City share class came off HMRC's list on 31 March 2026." },
       { q: "Is reporting status simply better?", a: "Better on disposal, but you must declare the fund's reported income each year, paid out or not." },
     ],
-    // Moves with HMRC's monthly file: extract refreshed from the 4 Nov 2026 list.
-    reviewed: 'November 2026',
+    // Moves with HMRC's monthly file: extract checked against the 7 Dec 2026 list.
+    reviewed: 'December 2026',
     published: PUBLISHED,
-    regulatoryAsAt: 'November 2026',
+    regulatoryAsAt: 'December 2026',
   },
 
   // ───────────────────────────────────────────────────────────────────────
@@ -394,7 +404,7 @@ export const ANSWERS: Answer[] = [
     slug: 'tax-residency-certificate-uae',
     question: 'How does a UAE resident get a TRC for Indian treaty relief?',
     answer:
-      'You apply to the UAE Federal Tax Authority through the EmaraTax portal. For the India treaty, you must have been physically in the UAE for at least 183 days in the calendar year. The UAE\'s easier 90-day domestic test does not satisfy the India treaty.',
+      'For the India treaty you must have been physically in the UAE for at least 183 days in the calendar year. The UAE\'s easier 90-day domestic test does not satisfy it. You apply to the UAE Federal Tax Authority through the EmaraTax portal.',
     metaTitle: "Tax Residency Certificate UAE: The 183-Day Rule",
     metaDescription:
       "How a UAE resident gets a TRC for India treaty relief: the EmaraTax process, fees and timelines, and why the treaty's own 183-day test is stricter.",
@@ -611,7 +621,7 @@ export const ANSWERS: Answer[] = [
     slug: 'aif-minimum-investment',
     question: 'What is the minimum investment in an AIF?',
     answer:
-      '₹1 crore. SEBI sets it, and an AIF cannot accept less from an investor. Employees and directors of the fund or its manager can come in at ₹25 lakh, and accredited investors have no minimum. Usually it is a commitment drawn down over years, not a single cheque.',
+      'The AIF minimum investment is ₹1 crore. SEBI sets it, and an AIF cannot accept less from an investor. Employees and directors of the fund or its manager can come in at ₹25 lakh, and accredited investors have no minimum. Usually it is a commitment drawn down over years, not a single cheque.',
     metaTitle: "AIF Minimum Investment: ₹1 Crore, and Who Is Exempt",
     metaDescription:
       "The AIF minimum is ₹1 crore, usually committed and drawn down rather than paid at once. Who is exempt, the corpus floor, and why angel funds now have none.",
@@ -669,6 +679,7 @@ export const ANSWERS: Answer[] = [
       { label: 'Can an NRI invest in an AIF?', href: '/learn/can-nri-invest-in-aif' },
       { label: 'PMS minimum investment', href: '/learn/pms-minimum-investment' },
       { label: 'PMS vs AIF', href: '/learn/pms-vs-aif' },
+      { label: 'How each AIF category is taxed', href: '/tax' },
     ],
     sources: [SEBI_AIF, SEBI_PMS],
     reviewed: REVIEWED,
@@ -721,6 +732,12 @@ export const ANSWERS: Answer[] = [
         h: 'Does a lower minimum mean lower risk?',
         body: [
           'No. A minimum tells you who the regulator thinks should be in the room, not how the strategy behaves. A US $75,000 IFSC mandate can hold a far more concentrated book than a ₹1 crore Indian AIF.',
+        ],
+      },
+      {
+        h: 'And the tax?',
+        body: [
+          'The minimum says nothing about tax. That depends on the fund\'s structure and on where you are tax-resident: see <a href="/gift-city/taxation">how GIFT City funds are taxed</a>.',
         ],
       },
     ],
@@ -935,13 +952,18 @@ export const ANSWERS: Answer[] = [
       {
         h: 'Side by side',
         body: [],
-        points: [
-          '<b>Minimum.</b> A few hundred rupees for a mutual fund. ₹50 lakh for a PMS.',
-          '<b>Holdings.</b> Typically 50 to 80 stocks in a fund. 15 to 30 in a PMS.',
-          '<b>Visibility.</b> A monthly factsheet, against every share on any day.',
-          '<b>Customisation.</b> None in a fund. In a PMS you can exclude a sector or a stock.',
-          '<b>Tax on churn.</b> Paid inside the fund. Paid by you, every year, in a PMS.',
-        ],
+        table: {
+          head: ['', 'Mutual fund', 'PMS'],
+          rows: [
+            ['Structure', 'Units of a pooled fund', 'Shares in your own demat account'],
+            ['Minimum ticket', 'A few hundred rupees', '₹50 lakh'],
+            ['Fees', 'An expense ratio, taken inside the fund', 'A flat fee, or a lower fee plus a share of profits, billed to you'],
+            ['Tax', 'Paid when you redeem. Trading inside the fund is not taxed in your hands', 'Paid by you every year, on each sale the manager makes'],
+            ['Holdings', 'Typically 50 to 80 stocks', 'Typically 15 to 30 stocks'],
+            ['Visibility', 'A monthly factsheet', 'Every share, on any day'],
+            ['Customisation', 'None', 'You can exclude a sector or a stock'],
+          ],
+        },
       },
       {
         h: 'The tax point people underestimate',
@@ -951,9 +973,10 @@ export const ANSWERS: Answer[] = [
         ],
       },
       {
-        h: 'When is a PMS actually the better tool?',
+        h: 'Which is better, a PMS or a mutual fund?',
         body: [
-          'When you want concentration and can live with it. Twenty-five positions instead of eighty lets a conviction move the portfolio. That is where extra return can come from, and why it falls harder, and stays down longer, than an index.',
+          'Neither is better in general. They are different tools, and the right one depends on what you want it to do.',
+          'A PMS is the better tool when you want concentration and can live with it. Twenty-five positions instead of eighty lets a conviction move the portfolio. That is where extra return can come from, and why it falls harder, and stays down longer, than an index.',
           'Otherwise the mutual fund is the better answer: cheaper, more liquid and more diversified.',
         ],
       },

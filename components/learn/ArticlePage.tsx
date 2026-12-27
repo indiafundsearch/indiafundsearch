@@ -34,7 +34,7 @@ export function ArticlePage({ article }: { article: Article }) {
       return `<h2${attrs ?? ''} id="${id}">${inner}</h2>`
     },
   )
-  if (article.faqs) toc.push({ id: 'quick-answers', label: 'Quick answers' })
+  if (article.faqs) toc.push({ id: 'quick-answers', label: 'Questions people ask' })
 
   return (
     <article className="relative mx-auto max-w-[1180px] px-[22px] pt-13 pb-24 max-sm:pt-9">
@@ -94,7 +94,7 @@ export function ArticlePage({ article }: { article: Article }) {
       {article.faqs && (
         <section className="mt-14 max-w-[820px]">
           <h2 id="quick-answers" className="font-sans font-bold text-[clamp(20px,2.4vw,25px)] tracking-[-0.01em] leading-[1.2] mb-4 scroll-mt-32">
-            Quick answers
+            Questions people ask
           </h2>
           <div className="grid gap-3">
             {article.faqs.map((f) => (

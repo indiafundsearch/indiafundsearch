@@ -7,7 +7,7 @@ import { pageMeta } from '@/lib/seo'
 export const metadata: Metadata = pageMeta({
   title: "What Is PMS? Portfolio Management Services in India",
   description:
-    "How a PMS works in India: shares held directly in your own demat, the ₹50 lakh SEBI minimum, typical fees, taxation, and how it differs from a mutual fund.",
+    "What is PMS? PMS stands for Portfolio Management Service: shares in your own demat, a ₹50 lakh SEBI minimum, fees, tax, and how it differs from a mutual fund.",
   path: '/learn/what-is-pms',
   ogTitle: 'What is PMS?',
 })

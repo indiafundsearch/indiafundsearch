@@ -1,4 +1,4 @@
-import type { Answer } from './answers'
+import { DISTRIBUTOR_DISCLAIMER, type Answer } from './answers'
 import type { Source } from './types'
 
 /**
@@ -293,9 +293,9 @@ export const US_TAX: Answer[] = [
     question: 'What is Form 8802, and how does it get you Form 6166?',
     answer:
       'Form 8802 is how a US taxpayer asks the IRS to certify US tax residency. The IRS responds with Form 6166. You need that certificate before India will give you treaty relief on Indian income, and it is step one of a three-step chain.',
-    metaTitle: 'Form 8802 and Form 6166: US Residency Certification',
+    metaTitle: 'Form 8802: US Tax Residency Certificate (Form 6166)',
     metaDescription:
-      'Form 8802 asks the IRS to certify your US tax residency and issue Form 6166. Why it comes before any India treaty claim, and what follows it in the chain.',
+      'Form 8802 asks the IRS for a US tax residency certificate, issued as Form 6166. Why it comes before any India treaty claim, and what follows it in the chain.',
     sections: [
       { h: 'What it does',
         body: ['Form 8802 is an application asking the IRS to confirm that you were a US tax resident for a given year. Form 6166, the letter of US residency certification that comes back, is what a foreign tax authority wants to see. The full chain is in <a href="/us-tax/us-tax-residency-certificate">how a US resident gets a tax residency certificate</a>.'] },
@@ -350,6 +350,60 @@ export const US_TAX: Answer[] = [
       { label: 'NRIs in the United States', href: '/nri/us' },
     ],
     sources: [F8802, ITA_2025],
+  },
+  // Added December 2026. Read at source on 27 December 2026: the IRS FBAR page
+  // (last reviewed 30 July 2026) and IRS Publication 5569, the FBAR reference
+  // guide. FinCEN's own site was not reachable from the build environment, so
+  // nothing here rests on the FinCEN Form 114 instructions directly.
+  {
+    ...base,
+    published: 'December 2026',
+    reviewed: 'December 2026',
+    regulatoryAsAt: 'December 2026',
+    slug: 'fbar-for-indian-accounts',
+    question: 'FBAR for Indian accounts: NRE, NRO, demat and fund holdings',
+    answer:
+      'A US person must file an FBAR if the total value of their foreign financial accounts went over $10,000 at any time in the calendar year. Indian bank accounts count, whether or not they earned taxable income.',
+    metaTitle: 'FBAR for Indian Accounts: NRE, NRO, Demat and Funds',
+    metaDescription:
+      'When a US person must file an FBAR for Indian accounts: the $10,000 aggregate test, which Indian accounts count, the due date and where it is filed.',
+    sections: [
+      { h: 'Who has to file?',
+        body: ['A US person: a citizen, a resident, or a US entity such as a corporation, partnership, trust or estate. You file if you have a financial interest in, or signature or other authority over, at least one financial account outside the United States, and the accounts together exceeded <b>$10,000 at any time</b> in the calendar year.',
+               'The test is the total. It does not matter that no single account passed $10,000.'] },
+      { h: 'Which Indian accounts count?',
+        body: ['An account at a financial institution outside the United States is generally a foreign financial account. Whether it produced taxable income makes no difference.'],
+        points: [
+          '<b>Bank accounts.</b> Savings accounts and time deposits are listed, so NRE and NRO savings accounts and fixed deposits count.',
+          '<b>Securities accounts.</b> Brokerage accounts are listed, which is what an Indian demat and trading account is.',
+          '<b>Mutual funds.</b> Mutual funds and similar pooled funds are listed: funds open to the public with a regular net asset value and regular redemptions.',
+        ] },
+      { h: 'When is it due, and where is it filed?',
+        body: ['The FBAR is due <b>April 15</b> following the calendar year, with an automatic extension to <b>October 15</b>. It is filed electronically through FinCEN\'s BSA E-Filing System. It is not filed with your federal tax return.'] },
+      { h: 'What about joint accounts?',
+        body: ['A spouse can file for both of you if every foreign account you have is held jointly with that spouse, you have completed and signed FinCEN Form 114a, and your spouse reports the accounts on a timely filed FBAR. Your income-tax filing status has no effect on this.'] },
+      { h: 'Is the FBAR the only form?',
+        body: ['No. They stack. Form 8938 goes with your tax return above its own thresholds, and <a href="/us-tax/form-8621">Form 8621</a> is filed for each PFIC, which most Indian mutual funds are.'] },
+      { h: 'What to do next', body: [CPA] },
+    ],
+    faqs: [
+      { q: 'Does an NRE account need to be on the FBAR even if the interest is tax-free in India?', a: 'Yes, if the $10,000 aggregate test is met. Whether the account produced taxable income has no effect on whether it is reportable.' },
+      { q: 'Is the $10,000 test per account?', a: 'No. It is the total across all your foreign financial accounts, at any time in the calendar year.' },
+      { q: 'Is the FBAR filed with my tax return?', a: 'No. It is filed separately and electronically, through FinCEN\'s BSA E-Filing System.' },
+    ],
+    related: [
+      { label: 'US tax for NRIs', href: '/us-tax' },
+      { label: 'What is Form 8621?', href: '/us-tax/form-8621' },
+      { label: 'Are Indian mutual funds PFICs?', href: '/learn/are-indian-mutual-funds-pfic' },
+      { label: 'NRIs in the United States', href: '/nri/us' },
+      { label: 'India–US tax treaty', href: '/tax-treaty/india-us' },
+    ],
+    sources: [
+      { ...FBAR, date: 'last reviewed 30 July 2026' },
+      { label: 'Publication 5569 – Report of Foreign Bank and Financial Accounts (FBAR) Reference Guide', url: 'https://www.irs.gov/pub/irs-pdf/p5569.pdf', issuer: 'IRS', documentNumber: 'Publication 5569' },
+    ],
+    enquiryLabel: 'Talk to Beyond about Indian investments from abroad',
+    disclaimer: DISTRIBUTOR_DISCLAIMER,
   },
 ]
 

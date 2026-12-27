@@ -4,6 +4,7 @@ import { GIFT_CITY } from './giftCity'
 import { PRODUCTS } from './products'
 import { UK_TAX } from './ukTax'
 import { US_TAX } from './usTax'
+import { TAX_TREATY, TREATY_GUIDE } from './taxTreaty'
 
 /**
  * Extra internal links, added December 2026.
@@ -51,6 +52,12 @@ const CLUSTERS: Record<string, { slug: string; question: string }[]> = {
   '/us-tax': US_TAX,
   '/uk-tax': UK_TAX,
   '/gift-city': GIFT_CITY,
+  '/tax-treaty': TAX_TREATY,
+}
+
+/** Each country guide links to its treaty page; the treaty page links back in its own related list. */
+for (const [treaty, guide] of Object.entries(TREATY_GUIDE)) {
+  EXTRA[`/nri/${guide}`] = [...(EXTRA[`/nri/${guide}`] ?? []), `/tax-treaty/${treaty}`]
 }
 
 export interface CrossLink {

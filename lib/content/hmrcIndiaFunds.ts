@@ -9,8 +9,10 @@
  *
  * METHOD
  * Parsed from HMRC's own published list of approved offshore reporting funds,
- * the file HMRC published on 4 November 2026 (20261102_Master-Weblist,
- * 125,908 share-class rows). First extract: 4 August 2026 (124,141 rows). A row is counted as
+ * the file HMRC published on 7 December 2026 (20261204_Master-Weblist,
+ * 126,677 share-class rows). Earlier extracts: 4 November 2026 (125,908 rows)
+ * and 4 August 2026 (124,141 rows). The December file was parsed on
+ * 27 December 2026: the India rows are identical to November's. A row is counted as
  * Indian if its ISIN is an Indian one, or if the parent or sub-fund name says
  * GIFT or IFSC. Grouped by parent fund. "From" is the earliest effective date
  * across that parent's share classes.
@@ -35,9 +37,9 @@ export interface HmrcFund {
 }
 
 /** The date on HMRC's published file, not the date we looked. */
-export const AS_OF = '4 November 2026'
+export const AS_OF = '7 December 2026'
 /** Share-class rows in that file, every jurisdiction. Update with AS_OF. */
-export const HMRC_FILE_ROWS = 125908
+export const HMRC_FILE_ROWS = 126677
 export const HMRC_SOURCE =
   'https://www.gov.uk/government/publications/offshore-funds-list-of-reporting-funds'
 

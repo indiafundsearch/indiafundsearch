@@ -44,6 +44,8 @@ export default function UkTaxHub() {
               { label: 'UK reporting fund status explained', href: '/uk-tax/uk-reporting-fund-status', note: 'What the status is, and what it costs you annually' },
               { label: 'Reporting vs non-reporting funds', href: '/uk-tax/reporting-vs-non-reporting-funds', note: 'The rate, the allowances and the asymmetric loss relief' },
               { label: 'What counts as an offshore fund', href: '/uk-tax/offshore-reporting-funds', note: 'And why a managed account sits outside the rules' },
+              { label: 'Excess reportable income', href: '/uk-tax/excess-reportable-income', note: 'Tax each year on fund income you never received' },
+              { label: 'India–UK tax treaty', href: '/tax-treaty/india-uk', note: 'Dividends, gains and where the treaty stops' },
             ],
           },
           {

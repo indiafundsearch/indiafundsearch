@@ -132,7 +132,7 @@ export type AnalyticsEvent =
       name: 'contact_click'
       params: {
         channel: 'whatsapp' | 'email' | 'booking'
-        placement: 'footer' | 'contact_page' | 'nri_page' | 'sticky_bar' | 'next_step' | 'uk_review' | 'fit_results' | 'home'
+        placement: 'footer' | 'contact_page' | 'nri_page' | 'sticky_bar' | 'next_step' | 'uk_review' | 'uk_review_top' | 'fit_results' | 'home' | 'answer_page'
       }
     }
 

@@ -1,4 +1,4 @@
-import type { Answer } from './answers'
+import { DISTRIBUTOR_DISCLAIMER, type Answer } from './answers'
 import type { Source } from './types'
 
 /**
@@ -30,18 +30,18 @@ export const UK_TAX: Answer[] = [
   {
     ...base,
     // Moves with HMRC's monthly file: extract refreshed from the 4 Nov 2026 list.
-    reviewed: 'November 2026',
-    regulatoryAsAt: 'November 2026',
+    reviewed: 'December 2026',
+    regulatoryAsAt: 'December 2026',
     slug: 'hmrc-reporting-funds-list',
     question: 'HMRC reporting funds list: which Indian funds are on it',
     answer:
-      'HMRC publishes the list of approved offshore reporting funds monthly. As at 4 November 2026, 19 India-domiciled or GIFT City parent funds held status across 71 share classes. The table below is the India-exposed extract, dated, with the method stated.',
+      'HMRC publishes the list of approved offshore reporting funds monthly. As at 7 December 2026, 19 India-domiciled or GIFT City parent funds held status across 71 share classes. The table below is the India-exposed extract, dated, with the method stated.',
     metaTitle: 'HMRC List of Reporting Funds: Indian Funds Extract',
     metaDescription:
       'The India-exposed extract of HMRC\'s approved reporting funds list: 19 parent funds across 71 share classes, dated, with the method and three cautions.',
     sections: [
       { h: 'What this list is',
-        body: ['HMRC keeps a register of offshore funds approved as reporting funds. A UK investor in a listed fund is taxed on disposal as a capital gain; in an unlisted one, as income. The full file runs to more than 125,000 share-class rows across every jurisdiction.'] },
+        body: ['HMRC keeps a register of offshore funds approved as reporting funds. A UK investor in a listed fund is taxed on disposal as a capital gain; in an unlisted one, as income. The full file runs to more than 126,000 share-class rows across every jurisdiction.'] },
       { h: 'Three cautions before you read the table',
         body: [],
         points: ['<b>Status belongs to a share class</b>, not to a fund. Finding the fund name is not the check.',
@@ -60,6 +60,7 @@ export const UK_TAX: Answer[] = [
     ],
     related: [
       { label: 'UK reporting fund status explained', href: '/uk-tax/uk-reporting-fund-status' },
+      { label: 'Why HMRC reporting fund status matters for Indian funds', href: '/learn/hmrc-reporting-fund-status-india' },
       { label: 'Reporting vs non-reporting funds', href: '/uk-tax/reporting-vs-non-reporting-funds' },
       { label: 'Offshore reporting funds', href: '/uk-tax/offshore-reporting-funds' },
       { label: 'NRIs in the United Kingdom', href: '/nri/uk' },
@@ -144,6 +145,59 @@ export const UK_TAX: Answer[] = [
       { label: 'NRIs in the United Kingdom', href: '/nri/uk' },
     ],
     sources: [IFM13412, IFM13550, IFM12146],
+  },
+  // Added December 2026. Read at source on 27 December 2026: HMRC Investment
+  // Funds Manual IFM13222 and IFM12536, which set out regulation 94 of the
+  // Offshore Funds (Tax) Regulations 2009.
+  {
+    ...base,
+    published: 'December 2026',
+    reviewed: 'December 2026',
+    regulatoryAsAt: 'December 2026',
+    slug: 'excess-reportable-income',
+    question: 'Excess reportable income: what it is, and why you pay tax on money you never received',
+    answer:
+      'When a reporting fund keeps more income than it pays out, HMRC treats the extra as if it had been paid to you. You report it on your tax return each year even though no cash arrived.',
+    metaTitle: 'Excess Reportable Income: Tax on Money Not Received',
+    metaDescription:
+      'What excess reportable income is, when a reporting fund investor is treated as receiving it, and where to find the figure. For UK holders of Indian funds.',
+    sections: [
+      { h: 'How does it work?',
+        body: ['A reporting fund must report its income to investors for each period, whether or not it distributes it. The <b>excess</b> is the reported income less what was actually paid out.'],
+        points: [
+          '<b>An opaque fund.</b> The excess is treated as an additional distribution to investors, in proportion to their rights.',
+          '<b>A transparent fund</b>, such as some unit trusts. The excess is treated as additional income of the investors.',
+        ] },
+      { h: 'When are you treated as receiving it?',
+        body: ['On the <b>fund distribution date</b>: six months after the last day of the fund\'s reporting period. It is attributed to investors holding an interest at the end of that period.'] },
+      { h: 'Where do you find the figure?',
+        body: ['Each reporting fund makes a report to its investors for every reporting period. It shows what was distributed and the excess reported. Start with the fund\'s own report, and check the share class on <a href="/uk-tax/hmrc-reporting-funds-list">HMRC\'s list of reporting funds</a>.',
+               'If the report arrives late, HMRC\'s guidance says a taxpayer should already have included a best estimate, and may need to amend the return once the figure is known.'] },
+      { h: 'Does this apply to Indian funds?',
+        body: ['Only to share classes with reporting fund status. A fund without it produces no excess reportable income; its gain is taxed as income on sale instead. See <a href="/uk-tax/reporting-vs-non-reporting-funds">reporting against non-reporting funds</a>.'] },
+      { h: 'What to do next',
+        body: ['This page explains a rule. It does not work out what you owe, and it is not UK tax advice. Take the fund\'s investor report to a UK tax adviser.'] },
+    ],
+    faqs: [
+      { q: 'Do I pay tax on excess reportable income even if the fund paid me nothing?', a: 'Yes. The excess is treated as if it had been paid to you, so it is reported each year whether or not any cash arrived.' },
+      { q: 'When is excess reportable income treated as received?', a: 'On the fund distribution date, which is six months after the last day of the fund\'s reporting period.' },
+      { q: 'Does a non-reporting fund have excess reportable income?', a: 'No. Only a reporting fund reports income to investors. A non-reporting fund\'s gain is taxed as income when you sell.' },
+    ],
+    related: [
+      { label: 'UK tax for NRIs', href: '/uk-tax' },
+      { label: 'UK reporting fund status explained', href: '/uk-tax/uk-reporting-fund-status' },
+      { label: 'Why HMRC reporting fund status matters for Indian funds', href: '/learn/hmrc-reporting-fund-status-india' },
+      { label: 'NRIs in the United Kingdom', href: '/nri/uk' },
+      { label: 'India–UK tax treaty', href: '/tax-treaty/india-uk' },
+    ],
+    sources: [
+      { label: 'Offshore Funds (Tax) Regulations 2009, regulation 94', url: 'https://www.legislation.gov.uk/uksi/2009/3001/regulation/94', issuer: 'UK legislation' },
+      { label: 'IFM13222 – participants in reporting funds: income not distributed', url: 'https://www.gov.uk/hmrc-internal-manuals/investment-funds/ifm13222', issuer: 'HMRC', documentNumber: 'IFM13222' },
+      { label: 'IFM12536 – reportable income from other reporting funds', url: 'https://www.gov.uk/hmrc-internal-manuals/investment-funds/ifm12536', issuer: 'HMRC', documentNumber: 'IFM12536' },
+      HMRC_LIST,
+    ],
+    enquiryLabel: 'Talk to Beyond about Indian investments from abroad',
+    disclaimer: DISTRIBUTOR_DISCLAIMER,
   },
 ]
 
